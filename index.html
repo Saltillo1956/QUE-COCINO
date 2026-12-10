@@ -67,6 +67,9 @@ h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacin
 .burger i{display:block;height:2px;border-radius:2px;background:currentColor}
 .menu{position:fixed;top:64px;right:12px;z-index:39;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:8px}
 .menu[hidden]{display:none}
+.demo[hidden]{display:none}
+.menuBtn.mini #menuCur{display:none}
+.menuBtn.mini{padding:8px 13px}
 .menu .tabs{flex-direction:column;padding:0;gap:2px;overflow:visible}
 .menu .tab{text-align:left;width:100%;display:flex;justify-content:space-between}
 .mfoot{border-top:1px solid var(--line);margin-top:6px;padding:6px 4px 2px}
@@ -153,10 +156,16 @@ td input,td select,.panel input,.panel select,.panel textarea{font-size:16px;pad
 .pick button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0f1f15)}
 .prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;background:var(--corn);width:0;transition:width .2s}
+.ch{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.star{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;margin:-6px -6px 0 0}
+.star path{fill:none;stroke:var(--mut);stroke-width:1.6}
+.star[aria-pressed=true] path{fill:var(--corn);stroke:var(--corn)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.vid{width:100%;max-height:70vh;border-radius:14px;background:#000;display:block}
 .warn{margin:0;font-size:14px;padding:6px 9px;border-radius:8px;background:var(--soonbg);color:var(--soon)}
 .warn.hi{background:var(--badbg);color:var(--bad);font-weight:600}
 .tk td select{max-width:11em}
-@media(max-width:600px){.quick{display:none}.add input{flex-basis:100%}.add .btn{flex:1}.mags{max-height:150px;overflow:auto}.plate{padding:10px 12px}.plate svg{width:86px;height:86px}.plate ul{font-size:13px}.fridge{padding-top:16px}}
+@media(max-width:600px){.quick{display:none}.add input{flex-basis:100%}.li{flex-wrap:wrap}.li .nm{flex:1 1 calc(100% - 40px)}.li select{margin-left:32px;flex:1}.add .btn{flex:1}.mags{max-height:150px;overflow:auto}.plate{padding:10px 12px}.plate svg{width:86px;height:86px}.plate ul{font-size:13px}.fridge{padding-top:16px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
 .toast.on{opacity:1}
 .ai{white-space:pre-wrap;font-size:15px}
@@ -170,7 +179,7 @@ td input,td select,.panel input,.panel select,.panel textarea{font-size:16px;pad
 <header class="fridge">
   <div class="hd"><div class="hl">
   <div class="top">
-    <div><span class="wm">by Dr Mustieles</span><h1>¿Qué cocino?</h1><p class="sub">Dime qué hay en tu refri y te digo qué preparar.</p></div>
+    <div><span class="wm">by Dr Mustieles</span><h1>¿Qué cocino?</h1><p class="sub"><b id="hola"></b>Dime qué hay en tu refri y te digo qué preparar.</p></div>
   </div>
   <form class="add" id="addForm" autocomplete="off">
     <input id="addIn" list="catList" placeholder="Escribe ingredientes: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
@@ -195,7 +204,7 @@ td input,td select,.panel input,.panel select,.panel textarea{font-size:16px;pad
   <button class="tab" role="tab" data-t="perfiles">Perfiles</button>
   <button class="tab" role="tab" data-t="lista">Lista de compras <b id="nL"></b></button>
   <button class="tab" role="tab" data-t="gasto">Gasto y ahorro</button>
-</div><div class="mfoot"><button class="mlink" type="button" id="bTut">¿Cómo se usa?</button><button class="mlink" type="button" id="bAbout">Acerca de</button><div id="topBtns"></div></div></div>
+</div><div class="mfoot"><button class="mlink" type="button" id="bTut">¿Cómo se usa? (con video)</button><button class="mlink" type="button" id="bName">Mi nombre</button><button class="mlink" type="button" id="bTheme">Tema: <span id="themeL">automático</span></button><button class="mlink" type="button" id="bAbout">Acerca de</button><div id="topBtns"></div></div></div>
 <main id="view"></main>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h2 id="shT" style="margin:0"></h2><button class="btn s" id="shX" aria-label="Cerrar">Cerrar</button></div><div id="shB"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -383,7 +392,7 @@ const fresh=()=>{const t=today();const it=(k,d)=>({id:uid(),k,n:nm(k),q:'',add:t
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.v)S=fresh();
-const mig=()=>{S.precios=S.precios||{};S.perfiles=S.perfiles||[{id:uid(),n:'Yo',c:[]}]};mig();
+const mig=()=>{S.fav=S.fav||[];S.theme=S.theme||'auto';S.precios=S.precios||{};S.perfiles=S.perfiles||[{id:uid(),n:'Yo',c:[]}]};mig();
 let db=null,me=null,syncT=null;
 const save=(remote=true)=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(remote&&db&&me){clearTimeout(syncT);syncT=setTimeout(()=>{db.collection('data/users/'+me).doc('estado').set({json:JSON.stringify(S),at:S.at}).catch(()=>{})},1200)}};
@@ -409,6 +418,7 @@ const QUICK=['huevo','tortilla_maiz','jitomate','cebolla','queso_fresco','pollo_
 $('#clearDemo').addEventListener('click',()=>{S.refri=[];S.demo=false;save();render();toast('Listo: tu refri está vacío. Agrega lo que tengas.')});
 
 function renderFridge(){
+ $('#hola').textContent=S.nombre?`Hola, ${S.nombre}. `:'';
  const items=[...S.refri].sort((a,b)=>a.exp.localeCompare(b.exp));
  $('#mags').innerHTML=items.length?items.map(i=>{const d=daysTo(i.exp);const st=status(i);const lab=d<0?'caducó':d===0?'hoy':d===1?'mañana':d<=30?d+' d':'';
   return `<span class="chip ${st}">${esc(i.n)}${lab?` <small>${esc(lab)}</small>`:''}<button type="button" data-del="${esc(i.id)}" aria-label="Quitar ${esc(i.n)}">×</button></span>`}).join(''):'<p class="empty">Tu refri está vacío. Escribe arriba lo que tienes, separado por comas.</p>';
@@ -426,21 +436,23 @@ $('#mags').addEventListener('click',e=>{const b=e.target.closest('[data-del]');i
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;addItem(C[b.dataset.q][0]);S.demo=false;save();render()});
 
 // ---------- Lista de compras
+const listText=()=>{const by={};S.lista.filter(l=>!l.done).forEach(l=>(by[l.st]=by[l.st]||[]).push(l));const tot=S.lista.filter(l=>!l.done).reduce((a,l)=>a+(+l.pr||0),0);return Object.keys(by).length?'Lista de compras ¿Qué cocino?\n\n'+Object.keys(by).map(s=>'*'+ST[s].split(' (')[0]+'*\n'+by[s].map(l=>`- ${l.n}${l.q?' ('+l.q+')':''}`).join('\n')).join('\n\n')+`\n\nTotal aprox: ${money(tot)}`:'Lista vacía'};
 const addToList=(slots,why)=>{let n=0;for(const s of slots){const k=s.split('|')[0];if(S.lista.some(l=>l.k===k&&!l.done))continue;S.lista.push({id:uid(),k,n:C[k][0],q:C[k][3],st:C[k][4],pr:P(k),done:false,why:why||''});n++}save();render();toast(n?`${n} producto${n>1?'s':''} a la lista`:'Ya estaban en tu lista')};
 
 // ---------- Vistas
 const V={};
 V.recetas=()=>{const H=have(),E=expiring();
  let L=R.map(r=>evalR(r,H,E));const f=S.filt;
- L=L.filter(x=>f.every(t=>t==='apta'?wScore(x.r)===0:t==='caduca'?x.usesE>0:t==='ya'?x.miss.length===0:t==='balanceada'?(g=>g.has('v')&&(g.has('l')||g.has('a'))&&g.has('c'))(recG(x.r)):x.r.g.split(' ').includes(t)));
+ L=L.filter(x=>f.every(t=>t==='fav'?S.fav.includes(x.r.n):t==='apta'?wScore(x.r)===0:t==='caduca'?x.usesE>0:t==='ya'?x.miss.length===0:t==='balanceada'?(g=>g.has('v')&&(g.has('l')||g.has('a'))&&g.has('c'))(recG(x.r)):x.r.g.split(' ').includes(t)));
  L.sort((a,b)=>(a.miss.length-b.miss.length)||(wScore(a.r)-wScore(b.r))||(b.usesE-a.usesE)||(a.r.t-b.r.t));
  const ready=R.filter(r=>evalR(r,H,E).miss.length===0).length;
- const F=[['ya','Puedo hacerla ya'],...(activeC().size?[['apta','Apta para mi perfil']]:[]),['caduca','Usa lo que caduca'],['rapida','Rápida (≤20 min)'],['tupper','Para tupper/guardia'],['desayuno','Desayuno'],['balanceada','Balanceada'],['economica','Económica'],['sin-estufa','Sin estufa']];
+ const F=[['fav','Favoritas'],['ya','Puedo hacerla ya'],...(activeC().size?[['apta','Apta para mi perfil']]:[]),['caduca','Usa lo que caduca'],['rapida','Rápida (≤20 min)'],['tupper','Para tupper/guardia'],['desayuno','Desayuno'],['balanceada','Balanceada'],['economica','Económica'],['sin-estufa','Sin estufa']];
  const card=x=>{const r=x.r;const can=!x.miss.length;
   const req=r.i.map(s=>`<span class="${slotOk(s,H)?'':'no'}">${esc(slotName(s))}</span>`).join('');
   const opt=r.o.map(s=>`<span class="${H.has(s)?'':'op'}">${esc(nm(s))}</span>`).join('');
   const rg=recG(r);const bal=rg.has('v')&&(rg.has('l')||rg.has('a'))&&rg.has('c');
-  return `<article class="card"><h3>${esc(r.n)} ${dots(rg)}</h3>
+  const fav=S.fav.includes(r.n);
+  return `<article class="card"><div class="ch"><h3>${esc(r.n)} ${dots(rg)}</h3><button class="star" data-fav="${esc(r.n)}" aria-pressed="${fav}" aria-label="${fav?'Quitar de':'Agregar a'} favoritas" title="Favorita"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
   <div class="meta"><span class="tag">${r.t} min</span>${can?'<span class="tag ok">Tienes todo</span>':`<span class="tag">Te falta ${x.miss.length}</span>`}${x.usesE?'<span class="tag soon">Aprovecha lo que caduca</span>':''}${bal?'<span class="tag ok">Balanceada</span>':''}${r.g.split(' ').filter(Boolean).map(t=>`<span class="tag">${esc(TAGS[t]||t)}</span>`).join('')}</div>
   <div class="meter" aria-hidden="true"><i style="width:${Math.round(x.pct*100)}%"></i></div>
   ${warnR(r).map(x=>`<p class="warn ${x[0]>2?'hi':''}">${esc(x[1])}</p>`).join('')}
@@ -500,7 +512,7 @@ V.lista=()=>{const by={};for(const l of S.lista)(by[l.st]=by[l.st]||[]).push(l);
  <div class="total"><span>Total estimado</span><span>${money(tot)}</span></div></div></div>
  <div><div class="panel"><b>Cuando regreses del súper</b><p class="note">Marca lo que compraste y pásalo al refri. Anota cuánto pagaste en total para llevar tu gasto.</p>
  <label class="note" for="paid">Pagué en total (MXN)</label><div class="row"><input id="paid" type="number" inputmode="decimal" min="0" value="${Math.round(got.reduce((a,l)=>a+(+l.pr||0),0))||''}" style="width:8em"><button class="btn g" id="toFridge" ${got.length?'':'disabled'}>Guardar ${got.length} en el refri</button></div></div>
- <div class="panel"><div class="row" style="justify-content:space-between"><b>Compartir la lista</b><button class="btn s" id="copyL">Copiar texto</button></div><p class="note">Se copia agrupada por tienda para pegarla en WhatsApp o notas.</p></div></div></div>`};
+ <div class="panel"><div class="row" style="justify-content:space-between"><b>Compartir la lista</b><span class="row" style="margin:0"><a class="btn s g" id="waL" href="https://wa.me/?text=${encodeURIComponent(listText())}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn s" id="copyL">Copiar texto</button></span></div><p class="note">Se copia agrupada por tienda para pegarla en WhatsApp o notas.</p></div></div></div>`};
 
 V.menu=()=>{const m=S.menu;if(!m)return `<h2>Arma tu menú de la semana</h2><p class="lead">Elijo recetas que aprovechan tu refri, repiten ingredientes para que no se desperdicie nada, y cocinas una vez para comer dos (la cena se vuelve el tupper del día siguiente).</p><button class="btn y" id="gen">Generar menú</button>`;
  const H=have();const all=new Set();m.days.forEach(d=>d.forEach(s=>{if(s&&!s.left){const r=R.find(x=>x.n===s.n);r&&r.i.forEach(z=>{if(!slotOk(z,H))all.add(z.split('|')[0])})}}));
@@ -524,7 +536,7 @@ V.gasto=()=>{const wk=monday(today());const byW={};for(const g of S.gastos){cons
  <details class="panel"><summary>Respaldo de mis datos</summary><p class="note">Tus datos se guardan solos. Si quieres pasarlos a otra computadora sin cuenta, copia el respaldo y pégalo allá.</p><div class="row"><button class="btn s" id="bkCopy">Copiar respaldo</button></div><textarea id="bkIn" rows="3" style="width:100%;margin-top:8px" placeholder="Pega aquí un respaldo" aria-label="Pegar respaldo"></textarea><button class="btn s" id="bkLoad">Cargar respaldo</button></details></div></div>`};
 
 // ---------- Generar menú
-const pick=(pool,H,used,E)=>{let best=null,bs=-1e9;for(const r of pool){if(used.has(r.n))continue;const x=evalR(r,H,E);const vg=r.i.filter(z=>GOF[z.split('|')[0]]==='v').length;const gg=recG(r);const s=-3*x.miss.length+2*x.usesE+(r.g.includes('economica')?1:0)+.8*Math.min(vg,3)+(gg.has('l')?1.2:0)-(r.i.some(z=>PROC.has(z.split('|')[0]))?1:0)-(r.i.some(z=>ROJA.has(z.split('|')[0]))?.5:0)-1.5*wScore(r)+Math.random()*2.5;if(s>bs){bs=s;best=x}}return best};
+const pick=(pool,H,used,E)=>{let best=null,bs=-1e9;for(const r of pool){if(used.has(r.n))continue;const x=evalR(r,H,E);const vg=r.i.filter(z=>GOF[z.split('|')[0]]==='v').length;const gg=recG(r);const s=-3*x.miss.length+2*x.usesE+(r.g.includes('economica')?1:0)+.8*Math.min(vg,3)+(gg.has('l')?1.2:0)-(r.i.some(z=>PROC.has(z.split('|')[0]))?1:0)-(r.i.some(z=>ROJA.has(z.split('|')[0]))?.5:0)-1.5*wScore(r)+(S.fav.includes(r.n)?1.5:0)+Math.random()*2.5;if(s>bs){bs=s;best=x}}return best};
 const genMenu=()=>{const H=have(),E=expiring(),used=new Set();const des=R.filter(r=>r.g.includes('desayuno'));const main=R.filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const tup=main.filter(r=>r.g.includes('tupper'));
  const days=[];let prev=null;
  for(let i=0;i<7;i++){const d=[];
@@ -548,6 +560,7 @@ const h=location.hash.slice(1);if(V[h])S.tab=h;
 
 view.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-f]')){const k=b.dataset.f;S.filt=S.filt.includes(k)?S.filt.filter(x=>x!==k):[...S.filt,k];save(false);render();return}
+ if(b=t.closest('[data-fav]')){const n=b.dataset.fav;S.fav=S.fav.includes(n)?S.fav.filter(x=>x!==n):[...S.fav,n];save();render();toast(S.fav.includes(n)?'Guardada en favoritas':'Quitada de favoritas');return}
  if(b=t.closest('[data-buy]')){const r=R.find(x=>x.n===b.dataset.buy);const H=have();addToList(r.i.filter(s=>!slotOk(s,H)),r.n);return}
  if(b=t.closest('[data-rm]')){S.refri=S.refri.filter(i=>i.id!==b.dataset.rm);save();render();return}
  if(b=t.closest('[data-x]')){S.lista=S.lista.filter(l=>l.id!==b.dataset.x);save();render();return}
@@ -561,7 +574,7 @@ view.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-sw]')){const[i,j]=b.dataset.sw.split('-').map(Number);const pool=j===0?R.filter(r=>r.g.includes('desayuno')):R.filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const usedN=new Set(S.menu.days.flat().filter(Boolean).map(s=>s.n));const x=pick(pool,have(),usedN,expiring());if(x){const old=S.menu.days[i][j].n;S.menu.days[i][j]={n:x.r.n};const nx=S.menu.days[i+1];if(j===2&&nx&&nx[1]&&nx[1].left&&nx[1].n===old){nx[1]=x.r.g.includes('tupper')?{n:x.r.n,left:true}:{n:pick(R.filter(r=>r.g.includes('tupper')),have(),usedN,expiring()).r.n}}save();render()}return}
  if(t.id==='menuList'){const H=have();const s=new Set();S.menu.days.flat().forEach(x=>{if(x&&!x.left){R.find(r=>r.n===x.n).i.forEach(z=>{if(!slotOk(z,H))s.add(z.split('|')[0])})}});addToList([...s],'menú');return}
  if(t.id==='copyM'){const lab=['Desayuno','Comida','Cena'];copy(S.menu.days.map((d,i)=>dayName(S.menu.week,i)+'\n'+d.map((s,j)=>`  ${lab[j]}: ${s?(s.left?'Sobras: ':'')+s.n:'—'}`).join('\n')).join('\n'));return}
- if(t.id==='copyL'){const by={};S.lista.filter(l=>!l.done).forEach(l=>(by[l.st]=by[l.st]||[]).push(l));copy(Object.keys(by).map(s=>ST[s]+'\n'+by[s].map(l=>`- ${l.n} (${l.q})`).join('\n')).join('\n\n')||'Lista vacía');return}
+ if(t.id==='copyL'){copy(listText());return}
  if(t.id==='toFridge'){const got=S.lista.filter(l=>l.done);got.forEach(l=>addItem(C[l.k]?C[l.k][0]:l.n));const amt=+$('#paid').value||0;if(amt>0)S.gastos.push({id:uid(),d:today(),amt,st:got[0]?got[0].st:'super'});S.lista=S.lista.filter(l=>!l.done);S.demo=false;save();render();toast(`${got.length} al refri${amt?' y '+money(amt)+' registrado':''}`);return}
  if(t.id==='bkCopy'){copy(JSON.stringify(S));return}
  if(t.id==='bkLoad'){try{const o=JSON.parse($('#bkIn').value);if(!o.v||!Array.isArray(o.refri))throw 0;S=o;mig();save();render();toast('Respaldo cargado')}catch(_){toast('Ese texto no es un respaldo válido')}return}
@@ -641,8 +654,20 @@ const TUT=[
  ['Planea tu semana','“Menú semanal” arma 7 días con lo que tienes; la cena de un día es el tupper del siguiente. El plato de colores te dice qué grupo de alimentos te falta para comer balanceado.',ILL('<circle cx="100" cy="60" r="46" fill="#fff"/><path d="M100 60L100 14A46 46 0 0 1 100 106Z" fill="#2f8f46"/><path d="M100 60L100 106A46 46 0 0 1 56 74Z" fill="#e0a100"/><path d="M100 60L56 74A46 46 0 0 1 64 32Z" fill="#8a4b2a"/><path d="M100 60L64 32A46 46 0 0 1 100 14Z" fill="#d9534f"/><circle cx="100" cy="60" r="13" fill="#fff"/>')],
  ['Compra y ahorra','Tu lista sale separada por tienda con costo aproximado. Al volver, escanea el ticket: se actualizan tu refri, tus precios reales y tu gasto de la semana. En Perfiles puedes marcar diabetes, presión alta, embarazo o colesterol.',ILL('<rect x="66" y="10" width="68" height="100" fill="#fff"/><path d="M66 110l8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6V110" fill="#fff"/><rect x="76" y="24" width="48" height="5" rx="2" fill="#1d1714"/><rect x="76" y="40" width="34" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="52" width="40" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="64" width="30" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="84" width="48" height="6" rx="3" fill="#e9835a"/>')]];
 let tutI=0;
-const tutHTML=()=>{const[t,p,ill]=TUT[tutI];return `<div class="tut"><div class="ill">${ill}</div><h3>${t}</h3><p>${p}</p><div class="tdots">${TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="tPrev" ${tutI?'':'disabled'}>Atrás</button><button class="btn y" type="button" id="tNext">${tutI<TUT.length-1?'Siguiente':'Empezar'}</button></div></div>`};
-const openTut=()=>{tutI=0;openSheet('¿Cómo se usa?',tutHTML());setMenu(false)};
+const tutHTML=()=>{if(tutI<0)return `<div class="tut"><div class="ill">${ILL('<circle cx="100" cy="48" r="22" fill="#fff"/><path d="M58 112c4-28 22-40 42-40s38 12 42 40z" fill="#fff"/><path d="M140 30l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#e9835a"/>')}</div><h3>Bienvenida, bienvenido</h3><p>¿Cómo te llamas? Así la app te saluda cada vez que la abras.</p><input id="nmIn" value="${esc(S.nombre||'')}" placeholder="Tu nombre" aria-label="Tu nombre" style="width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0 12px"><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="tVid">Ver video (1 min)</button><button class="btn y" type="button" id="tName">Continuar</button></div></div>`;
+ const[t,p,ill]=TUT[tutI];return `<div class="tut"><div class="ill">${ill}</div><h3>${t}</h3><p>${p}</p><div class="tdots">${TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="tPrev" ${tutI?'':'disabled'}>Atrás</button><button class="btn" type="button" id="tVid">Ver video</button><button class="btn y" type="button" id="tNext">${tutI<TUT.length-1?'Siguiente':'Empezar'}</button></div></div>`};
+const openTut=()=>{tutI=S.nombre?0:-1;openSheet('¿Cómo se usa?',tutHTML());setMenu(false)};
+const VIDSRC='como-se-usa.mp4';
+const showVid=()=>{$('#shT').textContent='Video: cómo se usa';$('#shB').innerHTML=`<video class="vid" src="${VIDSRC}" controls autoplay muted playsinline></video><p class="note">Grabado de la app real, sin sonido.</p><div class="row" style="justify-content:flex-end"><button class="btn y" type="button" id="tBack">Volver a la guía</button></div>`};
+const saveName=v=>{v=(v||'').trim().slice(0,40);S.nombre=v;if(v&&S.perfiles[0]&&(S.perfiles[0].n==='Yo'||!S.perfiles[0].n))S.perfiles[0].n=v.split(' ')[0];save();render()};
+$('#shB').addEventListener('click',e=>{const id=e.target.id;if(id==='tVid'){const ni=$('#nmIn');if(ni&&ni.value.trim())saveName(ni.value);showVid();return}if(id==='tBack'){$('#shT').textContent='¿Cómo se usa?';tutI=Math.max(0,tutI);$('#shB').innerHTML=tutHTML();return}if(id==='tName'){saveName($('#nmIn').value);tutI=0;$('#shB').innerHTML=tutHTML();return}if(id==='nmOk'){saveName($('#nmIn').value);closeSheet();toast(S.nombre?`Listo, ${S.nombre}`:'Nombre borrado');return}});
+$('#shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nmIn'){e.preventDefault();($('#tName')||$('#nmOk')).click()}});
+$('#bName').addEventListener('click',()=>{setMenu(false);openSheet('Mi nombre',`<p class="note">La app te saluda con este nombre.</p><input id="nmIn" value="${esc(S.nombre||'')}" placeholder="Tu nombre" aria-label="Tu nombre" style="width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0 12px"><button class="btn y" type="button" id="nmOk">Guardar</button>`);setTimeout(()=>$('#nmIn').focus(),50)});
+const TH={auto:'automático',light:'claro',dark:'oscuro'};
+const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto'){if(r.dataset.qc){delete r.dataset.theme;delete r.dataset.qc}}else{r.dataset.theme=S.theme;r.dataset.qc='1'}$('#themeL').textContent=TH[S.theme]};
+$('#bTheme').addEventListener('click',()=>{S.theme=S.theme==='auto'?'dark':S.theme==='dark'?'light':'auto';save(false);applyTheme()});
+applyTheme();
+addEventListener('scroll',()=>mBtn.classList.toggle('mini',scrollY>120),{passive:true});
 $('#shB').addEventListener('click',e=>{if(e.target.id==='tNext'){if(tutI<TUT.length-1){tutI++;$('#shB').innerHTML=tutHTML()}else{S.tut=true;save(false);closeSheet()}}else if(e.target.id==='tPrev'&&tutI>0){tutI--;$('#shB').innerHTML=tutHTML()}});
 $('#bTut').addEventListener('click',openTut);
 const openAbout=()=>{setMenu(false);openSheet('Acerca de',`<p><b>¿Qué cocino?</b> está hecha para comer bien con poco tiempo, gastar menos y no tirar comida.</p>
