@@ -156,6 +156,9 @@ td input,td select,.panel input,.panel select,.panel textarea{font-size:16px;pad
 .pick button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0f1f15)}
 .prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;background:var(--corn);width:0;transition:width .2s}
+.li .pr{margin-left:auto}
+.bud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-color:var(--corn)}
+.ob h3{font-size:22px;margin:0 0 6px}
 .ch{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .star{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;margin:-6px -6px 0 0}
 .star path{fill:none;stroke:var(--mut);stroke-width:1.6}
@@ -179,7 +182,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 <header class="fridge">
   <div class="hd"><div class="hl">
   <div class="top">
-    <div><span class="wm">by Dr Mustieles</span><h1>¿Qué cocino?</h1><p class="sub"><b id="hola"></b>Dime qué hay en tu refri y te digo qué preparar.</p></div>
+    <div><span class="wm">By Dr. Eduardo Mustieles</span><h1>¿Qué cocino?</h1><p class="sub"><b id="hola"></b>Dime qué hay en tu refri y te digo qué preparar.</p></div>
   </div>
   <form class="add" id="addForm" autocomplete="off">
     <input id="addIn" list="catList" placeholder="Escribe ingredientes: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
@@ -201,10 +204,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <button class="tab" role="tab" data-t="refri">Mi refri</button>
   <button class="tab" role="tab" data-t="menu">Menú semanal</button>
   <button class="tab" role="tab" data-t="balance">Dieta balanceada</button>
-  <button class="tab" role="tab" data-t="perfiles">Perfiles</button>
+  <button class="tab" role="tab" data-t="perfiles">Mi perfil</button>
   <button class="tab" role="tab" data-t="lista">Lista de compras <b id="nL"></b></button>
   <button class="tab" role="tab" data-t="gasto">Gasto y ahorro</button>
-</div><div class="mfoot"><button class="mlink" type="button" id="bTut">¿Cómo se usa? (con video)</button><button class="mlink" type="button" id="bName">Mi nombre</button><button class="mlink" type="button" id="bTheme">Tema: <span id="themeL">automático</span></button><button class="mlink" type="button" id="bAbout">Acerca de</button><div id="topBtns"></div></div></div>
+</div><div class="mfoot"><button class="mlink" type="button" id="bTut">¿Cómo se usa? (con video)</button><button class="mlink" type="button" id="bName">Mi nombre</button><button class="mlink" type="button" id="bOB">Repetir bienvenida</button><button class="mlink" type="button" id="bTheme">Tema: <span id="themeL">automático</span></button><button class="mlink" type="button" id="bAbout">Acerca de</button><div id="topBtns"></div></div></div>
 <main id="view"></main>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h2 id="shT" style="margin:0"></h2><button class="btn s" id="shX" aria-label="Cerrar">Cerrar</button></div><div id="shB"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -345,7 +348,19 @@ const COND={
  dm:{n:'Diabetes',tips:['Plato: ½ verduras sin almidón, ¼ proteína, ¼ carbohidratos (método del plato de la ADA).','Prefiere leguminosas, tortilla de maíz e integrales; evita azúcares añadidos y harinas refinadas.','Agua simple en lugar de refrescos o jugos.'],src:['Estándares de Atención en Diabetes ADA 2026, sección 5','https://diabetes.org/food-nutrition']},
  hta:{n:'Presión alta',tips:['Sodio menos de 2,300 mg al día; ideal 1,500 mg (guía AHA/ACC 2025).','Patrón tipo DASH: muchas verduras, frutas, integrales y lácteos bajos en grasa.','Ojo con embutidos, consomé en polvo, enlatados y comida de fuera; lo ideal es no tomar alcohol.'],src:['Guía AHA/ACC de presión arterial 2025','https://www.acc.org/About-ACC/Press-Releases/2025/08/13/20/03/New-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk']},
  emb:{n:'Embarazo',tips:['Evita queso fresco, panela y similares aunque digan pasteurizado (riesgo de Listeria, FDA).','Jamón y salchicha solo recalentados hasta que humeen (74 °C).','Huevo con yema firme; carne, pollo y pescado bien cocidos. Pescados bajos en mercurio como tilapia y sardina sí se recomiendan.'],src:['FDA: prevención de Listeria','https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-preventing-listeria-infections']},
+ dep:{n:'Deportista',tips:['Proteína de 1.2 a 2.0 g por kg de peso al día, repartida en cada comida (ACSM / Academia de Nutrición, 2016).','Carbohidratos alrededor del entrenamiento: tortilla, arroz, avena, papa o fruta.','Hidrátate antes, durante y después; agua simple como base.'],src:['Posicionamiento ACSM, Academia de Nutrición y Dietistas de Canadá','https://pubmed.ncbi.nlm.nih.gov/26891166/']},
  col:{n:'Colesterol alto',tips:['Menos grasa saturada: crema, mantequilla, embutidos, carne roja y quesos maduros en porciones pequeñas.','Más fibra: avena, frijol, lenteja, verduras y fruta.','Prefiere pollo sin piel, pescado y leguminosas como proteína.'],src:['Guías Alimentarias 2023 / AHA','https://www.imss.gob.mx/salud-en-linea/platobiencomer']}};
+const ALG={huevo:['Huevo',['huevo','mayonesa','harina_hotcakes']],lacteos:['Leche y lácteos',['leche','yogur','crema','mantequilla','queso_fresco','queso_panela','queso_oaxaca','queso_manchego','harina_hotcakes']],pescado:['Pescado',['atun','sardina','tilapia']],gluten:['Gluten (trigo)',['pasta','pan_bolillo','pan_caja','tortilla_harina','harina_hotcakes','granola','avena','consome','salchicha','jamon']],soya:['Soya',['consome','salchicha','jamon','chorizo']],cacahuate:['Cacahuate y nueces',['granola']]};
+const GUS={casera:'Casera mexicana',rapida:'Rápida',ligera:'Ligera, con más verdura',proteina:'Alta en proteína',vegetariana:'Vegetariana (sin carne)',economica:'Económica'};
+const NOGUS='cebolla chile_serrano chipotle nopal champinon brocoli chayote espinaca calabacita pepino aguacate tilapia sardina atun carne_molida bistec chorizo salchicha jamon queso_panela crema lentejas garbanzo'.split(' ');
+const CARNE=['pollo_pechuga','pollo_muslo','carne_molida','bistec','jamon','salchicha','chorizo','atun','sardina','tilapia'];
+const HOG=[[1,'Solo para mí'],[2,'Para mí y mi pareja'],[3,'Familia de 3'],[4,'Familia de 4'],[5,'Familia de 5'],[6,'6 o más']];
+const banned=()=>{const b=new Set();for(const a of S.alergias||[])(ALG[a]?ALG[a][1]:[]).forEach(k=>b.add(k));(S.noGusta||[]).forEach(k=>b.add(k));if((S.gustos||[]).includes('vegetariana'))CARNE.forEach(k=>b.add(k));return b};
+const algSet=()=>{const b=new Set();for(const a of S.alergias||[])(ALG[a]?ALG[a][1]:[]).forEach(k=>b.add(k));return b};
+const blocked=r=>{const B=banned();return r.i.some(z=>z.split('|').every(k=>B.has(k)))};
+const RA=()=>R.filter(r=>!blocked(r));
+const mult=()=>Math.max(1,Math.ceil((S.hogar||1)/2));
+const likeScore=r=>{const g=S.gustos||[];let x=0;const gr=recG(r);if(g.includes('rapida')&&r.t<=20)x+=1.2;if(g.includes('economica')&&r.g.includes('economica'))x+=1;if(g.includes('proteina')&&gr.has('a'))x+=1;if(g.includes('ligera'))x+=.6*r.i.filter(z=>GOF[z.split('|')[0]]==='v').length;if(g.includes('vegetariana')&&gr.has('l'))x+=1;return x};
 const SODIO=['jamon','salchicha','chorizo','consome','atun','sardina','chipotle','queso_manchego'];
 const SAT=['crema','mantequilla','chorizo','salchicha','jamon','queso_manchego','bistec','carne_molida'];
 const activeC=()=>new Set((S.perfiles||[]).flatMap(p=>p.c));
@@ -392,7 +407,7 @@ const fresh=()=>{const t=today();const it=(k,d)=>({id:uid(),k,n:nm(k),q:'',add:t
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.v)S=fresh();
-const mig=()=>{S.fav=S.fav||[];S.theme=S.theme||'auto';S.precios=S.precios||{};S.perfiles=S.perfiles||[{id:uid(),n:'Yo',c:[]}]};mig();
+const mig=()=>{S.fav=S.fav||[];S.hogar=S.hogar||1;S.gustos=S.gustos||[];S.noGusta=S.noGusta||[];S.alergias=S.alergias||[];S.theme=S.theme||'auto';S.precios=S.precios||{};S.perfiles=S.perfiles||[{id:uid(),n:'Yo',c:[]}]};mig();
 let db=null,me=null,syncT=null;
 const save=(remote=true)=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(remote&&db&&me){clearTimeout(syncT);syncT=setTimeout(()=>{db.collection('data/users/'+me).doc('estado').set({json:JSON.stringify(S),at:S.at}).catch(()=>{})},1200)}};
@@ -404,7 +419,7 @@ const expiring=()=>new Set(S.refri.filter(i=>i.k&&daysTo(i.exp)>=0&&daysTo(i.exp
 const slotOk=(s,H)=>s.split('|').some(k=>H.has(k));
 const slotName=s=>s.split('|').map(nm).join(' o ');
 const evalR=(r,H,E)=>{const miss=r.i.filter(s=>!slotOk(s,H));const usesE=[...r.i,...r.o].filter(s=>s.split('|').some(k=>E.has(k))).length;return{r,miss,usesE,pct:(r.i.length-miss.length)/r.i.length}};
-const costOf=slots=>slots.reduce((a,s)=>a+P(s.split('|')[0]),0);
+const costOf=slots=>slots.reduce((a,s)=>a+P(s.split('|')[0]),0)*mult();
 
 // ---------- Agregar ingredientes
 const addItem=(txt)=>{const k=findKey(txt);const t=today();
@@ -437,15 +452,15 @@ $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if
 
 // ---------- Lista de compras
 const listText=()=>{const by={};S.lista.filter(l=>!l.done).forEach(l=>(by[l.st]=by[l.st]||[]).push(l));const tot=S.lista.filter(l=>!l.done).reduce((a,l)=>a+(+l.pr||0),0);return Object.keys(by).length?'Lista de compras ¿Qué cocino?\n\n'+Object.keys(by).map(s=>'*'+ST[s].split(' (')[0]+'*\n'+by[s].map(l=>`- ${l.n}${l.q?' ('+l.q+')':''}`).join('\n')).join('\n\n')+`\n\nTotal aprox: ${money(tot)}`:'Lista vacía'};
-const addToList=(slots,why)=>{let n=0;for(const s of slots){const k=s.split('|')[0];if(S.lista.some(l=>l.k===k&&!l.done))continue;S.lista.push({id:uid(),k,n:C[k][0],q:C[k][3],st:C[k][4],pr:P(k),done:false,why:why||''});n++}save();render();toast(n?`${n} producto${n>1?'s':''} a la lista`:'Ya estaban en tu lista')};
+const addToList=(slots,why)=>{let n=0;for(const s of slots){const k=s.split('|')[0];if(S.lista.some(l=>l.k===k&&!l.done))continue;const m=mult();S.lista.push({id:uid(),k,n:C[k][0],q:(m>1?m+' × ':'')+C[k][3],st:C[k][4],pr:P(k)*m,done:false,why:why||''});n++}save();render();toast(n?`${n} producto${n>1?'s':''} a la lista`:'Ya estaban en tu lista')};
 
 // ---------- Vistas
 const V={};
 V.recetas=()=>{const H=have(),E=expiring();
- let L=R.map(r=>evalR(r,H,E));const f=S.filt;
+ let L=RA().map(r=>evalR(r,H,E));const f=S.filt;
  L=L.filter(x=>f.every(t=>t==='fav'?S.fav.includes(x.r.n):t==='apta'?wScore(x.r)===0:t==='caduca'?x.usesE>0:t==='ya'?x.miss.length===0:t==='balanceada'?(g=>g.has('v')&&(g.has('l')||g.has('a'))&&g.has('c'))(recG(x.r)):x.r.g.split(' ').includes(t)));
  L.sort((a,b)=>(a.miss.length-b.miss.length)||(wScore(a.r)-wScore(b.r))||(b.usesE-a.usesE)||(a.r.t-b.r.t));
- const ready=R.filter(r=>evalR(r,H,E).miss.length===0).length;
+ const ready=RA().filter(r=>evalR(r,H,E).miss.length===0).length;
  const F=[['fav','Favoritas'],['ya','Puedo hacerla ya'],...(activeC().size?[['apta','Apta para mi perfil']]:[]),['caduca','Usa lo que caduca'],['rapida','Rápida (≤20 min)'],['tupper','Para tupper/guardia'],['desayuno','Desayuno'],['balanceada','Balanceada'],['economica','Económica'],['sin-estufa','Sin estufa']];
  const card=x=>{const r=x.r;const can=!x.miss.length;
   const req=r.i.map(s=>`<span class="${slotOk(s,H)?'':'no'}">${esc(slotName(s))}</span>`).join('');
@@ -455,12 +470,13 @@ V.recetas=()=>{const H=have(),E=expiring();
   return `<article class="card"><div class="ch"><h3>${esc(r.n)} ${dots(rg)}</h3><button class="star" data-fav="${esc(r.n)}" aria-pressed="${fav}" aria-label="${fav?'Quitar de':'Agregar a'} favoritas" title="Favorita"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div>
   <div class="meta"><span class="tag">${r.t} min</span>${can?'<span class="tag ok">Tienes todo</span>':`<span class="tag">Te falta ${x.miss.length}</span>`}${x.usesE?'<span class="tag soon">Aprovecha lo que caduca</span>':''}${bal?'<span class="tag ok">Balanceada</span>':''}${r.g.split(' ').filter(Boolean).map(t=>`<span class="tag">${esc(TAGS[t]||t)}</span>`).join('')}</div>
   <div class="meter" aria-hidden="true"><i style="width:${Math.round(x.pct*100)}%"></i></div>
+  ${(()=>{const B=banned(),A=algSet();const o=[...r.o,...r.i.flatMap(z=>z.includes('|')?z.split('|'):[])].filter(k=>B.has(k));return o.length?`<p class="warn">Sin ${esc([...new Set(o)].map(nm).join(', ').toLowerCase())}${o.some(k=>A.has(k))?' (alergia: revisa etiquetas)':''}.</p>`:''})()}
   ${warnR(r).map(x=>`<p class="warn ${x[0]>2?'hi':''}">${esc(x[1])}</p>`).join('')}
   <div class="ing">${req}</div>${r.o.length?`<div class="ing" title="Opcionales">${opt}</div>`:''}
   <details><summary>Cómo se hace</summary><ol>${r.p.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
   <div class="row">${can?'':`<button class="btn s y" data-buy="${esc(r.n)}">Agregar faltantes a la lista (~${money(costOf(x.miss))})</button>`}</div></article>`};
  return `<h2>${ready?`Puedes cocinar ${ready} receta${ready>1?'s':''} con lo que tienes`:'Aún no completas ninguna receta'}</h2>
- <p class="lead">Ordenadas por lo que menos te falta y lo que caduca primero. ${esc(BASICOS)}</p>
+ <p class="lead">${banned().size?`Oculté ${R.length-RA().length} recetas por tus alergias o gustos. `:''}Ordenadas por lo que menos te falta y lo que caduca primero. ${esc(BASICOS)}</p>
  <div class="filters">${F.map(([k,l])=>`<button class="f" data-f="${k}" aria-pressed="${f.includes(k)}">${esc(l)}</button>`).join('')}</div>
  <div class="panel" id="aiBox" hidden><div class="row" style="justify-content:space-between"><div><b>¿Quieres más ideas?</b><div class="note">Claude propone recetas nuevas con tu refri (necesita internet).</div></div><button class="btn g" id="aiBtn">Pedir ideas a Claude</button></div><div class="ai" id="aiOut"></div></div>
  <div class="grid">${L.length?L.map(card).join(''):'<p class="note">Ninguna receta cumple esos filtros. Quita alguno.</p>'}</div>`};
@@ -477,21 +493,35 @@ V.refri=()=>{const items=[...S.refri].sort((a,b)=>a.exp.localeCompare(b.exp));co
  </tbody></table></div>
  <p class="note">Lo caducado no cuenta para las recetas. Ante la duda (olor, color, textura o empaque inflado), mejor deséchalo.</p>`};
 
+const chipsF=(field,opts)=>`<div class="filters" style="margin:6px 0 0">${opts.map(([v,l])=>`<button type="button" class="f" data-tog="${field}|${v}" aria-pressed="${(S[field]||[]).includes(v)}">${esc(l)}</button>`).join('')}</div>`;
+const hogF=()=>`<div class="filters" style="margin:6px 0 0">${HOG.map(([n,l])=>`<button type="button" class="f" data-hog="${n}" aria-pressed="${(S.hogar||1)===n}">${l}</button>`).join('')}</div>`;
+const algF=()=>chipsF('alergias',Object.keys(ALG).map(a=>[a,ALG[a][0]]));
+const gusF=()=>chipsF('gustos',Object.entries(GUS));
+const nogF=()=>chipsF('noGusta',NOGUS.map(k=>[k,C[k][0]]));
+const kcalF=()=>`<label class="note" for="kcalIn">Meta de calorías al día (opcional)</label><div class="row" style="margin:4px 0 0"><input id="kcalIn" type="number" inputmode="numeric" min="0" step="50" value="${S.kcal||''}" placeholder="Ej. 2200" style="width:8em"><span class="note">${S.kcal?kcalTxt():''}</span></div>`;
+const kcalTxt=()=>{const k=+S.kcal;return `Aprox.: desayuno ${Math.round(k*.25)}, comida ${Math.round(k*.35)}, cena ${Math.round(k*.25)}, colaciones ${Math.round(k*.15)} kcal.`};
 V.perfiles=()=>{const A=activeC();
- return `<div class="two"><div><h2>${A.size?'Recetas ajustadas a: '+[...A].map(c=>COND[c].n.toLowerCase()).join(', '):'¿Para quién cocinas?'}</h2>
+ return `<div class="two"><div><h2>${S.nombre?esc(S.nombre)+', este es tu perfil':'Tu perfil'}</h2>
+ <p class="lead">Con esto ajusto recetas, menú, porciones y compras. Las alergias quitan por completo las recetas que lo llevan.</p>
+ <div class="panel"><b>¿Para quién cocinas?</b>${hogF()}<p class="note" style="margin:8px 0 0">Las cantidades y costos de la lista se ajustan a ${S.hogar||1} persona${(S.hogar||1)>1?'s':''}.</p></div>
+ <div class="panel"><b>¿Qué tipo de comida te gusta?</b>${gusF()}</div>
+ <div class="panel"><b>¿Qué no te gusta?</b>${nogF()}</div>
+ <div class="panel"><b>Alergias</b>${algF()}<p class="note" style="margin:8px 0 0">Embutidos y consomé pueden contener soya o gluten: siempre revisa la etiqueta. Ante una alergia grave, sigue el plan de tu médico.</p></div>
+ <div class="panel">${kcalF()}<p class="note" style="margin:6px 0 0">La app no cuenta calorías exactas de cada receta; te da la meta repartida por comida y el método del plato para acercarte.</p></div>
+ <h2 style="margin-top:20px">Salud de quienes comen contigo</h2>
  <p class="lead">Agrega a quien come contigo y marca si tiene alguna condición. Las recetas se ordenan para su caso y muestran avisos concretos; el menú semanal también los toma en cuenta.</p>
  ${S.perfiles.map(p=>`<div class="panel"><div class="row" style="margin:0 0 10px"><input data-pn="${esc(p.id)}" value="${esc(p.n)}" aria-label="Nombre" style="flex:1 1 160px"><button class="btn s" data-pd="${esc(p.id)}">Quitar</button></div>
  <div class="filters" style="margin:0">${Object.keys(COND).map(c=>`<button class="f" data-pc="${esc(p.id)}|${c}" aria-pressed="${p.c.includes(c)}">${COND[c].n}</button>`).join('')}</div></div>`).join('')}
  <button class="btn y" id="addP">Agregar persona</button></div>
  <div>${[...A].map(c=>`<div class="panel"><b>${COND[c].n}</b><ul class="note" style="padding-left:18px;margin:8px 0">${COND[c].tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="note">Fuente: <a href="${COND[c].src[1]}">${esc(COND[c].src[0])}</a></p></div>`).join('')}
- <div class="panel"><b>Importante</b><p class="note">Es orientación general basada en guías, no sustituye la consulta. Enfermedad renal, diabetes con insulina, embarazo de alto riesgo o alergias necesitan un plan de su médico o nutriólogo.</p></div></div></div>`};
+ <div class="panel"><b>Importante</b><p class="note">Es orientación general basada en guías, no sustituye la consulta. Enfermedad renal, diabetes con insulina, embarazo de alto riesgo o alergias graves necesitan un plan de su médico o nutriólogo.</p></div></div></div>`};
 V.balance=()=>{const H=have();const cv=coverage(H);const falt=Object.keys(GR).filter(g=>cv[g].c<1);
  const proc=[...H].filter(k=>PROC.has(k));
  let wk='';if(S.menu){const cnt={};for(const g in GR)cnt[g]=0;S.menu.days.forEach(d=>{const seen=new Set();d.forEach(s=>{const r=s&&R.find(x=>x.n===s.n);r&&recG(r).forEach(g=>seen.add(g))});seen.forEach(g=>cnt[g]++)});
   wk=`<div class="panel"><b>Tu menú semanal</b><p class="note">Días de la semana que incluyen cada grupo.</p>${Object.keys(GR).filter(g=>g!=='g').map(g=>`<div class="gbar"><span>${GR[g][0]}</span><span class="t"><i style="width:${cnt[g]/7*100}%;background:${GR[g][1]}"></i></span><span class="n" style="text-align:right">${cnt[g]}/7</span></div>`).join('')}${cnt.l<5?'<p class="note">Sugerencia: agrega frijoles de acompañamiento en más días; son baratos y llenan.</p>':''}</div>`}
  return `<div class="two"><div><h2>${falt.length?`Para un plato balanceado te falta: ${falt.map(g=>GR[g][0].toLowerCase()).join(', ')}`:'Tu refri cubre los 5 grupos del plato'}</h2>
  <p class="lead">Basado en el Plato del Bien Comer de las Guías Alimentarias 2023 para la población mexicana (Secretaría de Salud): la mitad del plato verduras y frutas, luego cereales, leguminosas, una porción pequeña de origen animal y un poco de grasa saludable. Agua simple para beber.</p>
- <div class="panel">${Object.keys(GR).map(g=>{const sug=SUGG[g].filter(k=>!H.has(k)).sort((a,b)=>P(a)-P(b)).slice(0,4);
+ <div class="panel">${Object.keys(GR).map(g=>{const sug=SUGG[g].filter(k=>!H.has(k)&&!banned().has(k)).sort((a,b)=>P(a)-P(b)).slice(0,4);
   return `<div class="gbar"><span><i class="dot" style="background:${GR[g][1]}"></i> ${GR[g][0]}</span><span class="t"><i style="width:${cv[g].c*100}%;background:${GR[g][1]}"></i></span><span class="n" style="text-align:right">${GR[g][2]}%</span></div>
   <p class="note" style="margin:0">${cv[g].ks.length?'Tienes: '+esc(cv[g].ks.map(nm).join(', '))+'. ':'No tienes nada de este grupo. '}${GR[g][4]}</p>
   ${sug.length&&cv[g].c<1?`<div class="sug">${sug.map(k=>`<button data-sug="${k}">+ ${esc(C[k][0])} <span class="note">~${money(P(k))}</span></button>`).join('')}</div>`:'<div style="height:8px"></div>'}`}).join('')}
@@ -502,7 +532,8 @@ V.balance=()=>{const H=have();const cv=coverage(H);const falt=Object.keys(GR).fi
  <p class="note"><a href="https://www.imss.gob.mx/salud-en-linea/platobiencomer">Plato del Bien Comer (IMSS)</a></p></div></div></div>`};
 V.lista=()=>{const by={};for(const l of S.lista)(by[l.st]=by[l.st]||[]).push(l);
  const tot=S.lista.filter(l=>!l.done).reduce((a,l)=>a+(+l.pr||0),0);const got=S.lista.filter(l=>l.done);
- return `<div class="two"><div><h2>${S.lista.length?`Lista: ${S.lista.filter(l=>!l.done).length} pendientes, ~${money(tot)}`:'Tu lista está vacía'}</h2>
+ return `<div class="panel bud"><div><b>¿Cuánto dinero tienes para la comida?</b><div class="note">Te digo qué comprar con eso para ${esc(HOG.find(h=>h[0]===(S.hogar||1))[1].toLowerCase())}, con un menú balanceado.</div></div><form class="row" id="budF" style="margin:0"><input id="budIn" type="number" inputmode="decimal" min="0" placeholder="Ej. 600" value="${S.dinero||''}" aria-label="Dinero disponible" style="width:8em"><button class="btn y">¿Qué compro?</button></form></div>
+ <div class="two"><div><h2>${S.lista.length?`Lista: ${S.lista.filter(l=>!l.done).length} pendientes, ~${money(tot)}`:'Tu lista está vacía'}</h2>
  <p class="lead">Los precios marcados “tu precio” salen de tus tickets o de lo que corregiste; los demás son referencia aproximada (dic 2026, norte de México). Escanea tus tickets para que se vuelvan reales. Verduras y fruta suelen salir más baratas en mercado o frutería.</p>
  <div class="panel">${Object.keys(ST).filter(s=>by[s]).map(s=>`<div class="store"><h3><span>${esc(ST[s])}</span><span>${money(by[s].reduce((a,l)=>a+(l.done?0:+l.pr||0),0))}</span></h3>
  ${by[s].map(l=>`<div class="li ${l.done?'done':''}"><input type="checkbox" data-ck="${esc(l.id)}" ${l.done?'checked':''} aria-label="Comprado: ${esc(l.n)}"><span class="nm">${esc(l.n)} <span class="note">${esc(l.q)}${l.why?' · '+esc(l.why):''}</span></span>
@@ -536,19 +567,19 @@ V.gasto=()=>{const wk=monday(today());const byW={};for(const g of S.gastos){cons
  <details class="panel"><summary>Respaldo de mis datos</summary><p class="note">Tus datos se guardan solos. Si quieres pasarlos a otra computadora sin cuenta, copia el respaldo y pégalo allá.</p><div class="row"><button class="btn s" id="bkCopy">Copiar respaldo</button></div><textarea id="bkIn" rows="3" style="width:100%;margin-top:8px" placeholder="Pega aquí un respaldo" aria-label="Pegar respaldo"></textarea><button class="btn s" id="bkLoad">Cargar respaldo</button></details></div></div>`};
 
 // ---------- Generar menú
-const pick=(pool,H,used,E)=>{let best=null,bs=-1e9;for(const r of pool){if(used.has(r.n))continue;const x=evalR(r,H,E);const vg=r.i.filter(z=>GOF[z.split('|')[0]]==='v').length;const gg=recG(r);const s=-3*x.miss.length+2*x.usesE+(r.g.includes('economica')?1:0)+.8*Math.min(vg,3)+(gg.has('l')?1.2:0)-(r.i.some(z=>PROC.has(z.split('|')[0]))?1:0)-(r.i.some(z=>ROJA.has(z.split('|')[0]))?.5:0)-1.5*wScore(r)+(S.fav.includes(r.n)?1.5:0)+Math.random()*2.5;if(s>bs){bs=s;best=x}}return best};
-const genMenu=()=>{const H=have(),E=expiring(),used=new Set();const des=R.filter(r=>r.g.includes('desayuno'));const main=R.filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const tup=main.filter(r=>r.g.includes('tupper'));
+const pick=(pool,H,used,E)=>{let best=null,bs=-1e9;for(const r of pool){if(used.has(r.n))continue;const x=evalR(r,H,E);const vg=r.i.filter(z=>GOF[z.split('|')[0]]==='v').length;const gg=recG(r);const s=-3*x.miss.length+2*x.usesE+(r.g.includes('economica')?1:0)+.8*Math.min(vg,3)+(gg.has('l')?1.2:0)-(r.i.some(z=>PROC.has(z.split('|')[0]))?1:0)-(r.i.some(z=>ROJA.has(z.split('|')[0]))?.5:0)-1.5*wScore(r)+(S.fav.includes(r.n)?1.5:0)+likeScore(r)+((S.perfiles||[]).some(p=>p.c.includes('dep'))&&recG(r).has('a')?1:0)+Math.random()*2.5;if(s>bs){bs=s;best=x}}return best};
+const genMenu=(tmp)=>{const H=have(),E=expiring(),used=new Set();const des=RA().filter(r=>r.g.includes('desayuno'));const main=RA().filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const tup=main.filter(r=>r.g.includes('tupper'));
  const days=[];let prev=null;
  for(let i=0;i<7;i++){const d=[];
   let b=pick(des,H,used,E);if(!b){used.clear();b=pick(des,H,used,E)}used.add(b.r.n);b.r.i.forEach(s=>H.add(s.split('|')[0]));d.push({n:b.r.n});
   if(prev){d.push({n:prev,left:true})}else{const c=pick(main,H,used,E);used.add(c.r.n);c.r.i.forEach(s=>H.add(s.split('|')[0]));d.push({n:c.r.n})}
   const c=pick(i%2===0?tup:main,H,used,E)||pick(main,H,new Set(),E);used.add(c.r.n);c.r.i.forEach(s=>H.add(s.split('|')[0]));d.push({n:c.r.n});
   prev=c.r.g.includes('tupper')?c.r.n:null;days.push(d)}
- S.menu={week:today(),days};save();render()};
+ S.menu={week:today(),days};if(tmp)return;save();render()};
 
 // ---------- Render y eventos
 const view=$('#view');
-function render(){renderFridge();const H=have();$('#nR').textContent=R.filter(r=>r.i.every(s=>slotOk(s,H))).length||'';$('#nL').textContent=S.lista.filter(l=>!l.done).length||'';
+function render(){renderFridge();const H=have();$('#nR').textContent=RA().filter(r=>r.i.every(s=>slotOk(s,H))).length||'';$('#nL').textContent=S.lista.filter(l=>!l.done).length||'';
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab));{const ct=document.querySelector(`.tab[data-t="${S.tab}"]`);$('#menuCur').textContent=ct?ct.firstChild.textContent.trim():'Menú'}view.innerHTML=V[S.tab]();if(S.tab==='recetas')setupAI()}
 const menu=$('#menu'),mBtn=$('#menuBtn');
 const setMenu=o=>{menu.hidden=!o;mBtn.setAttribute('aria-expanded',o)};
@@ -566,12 +597,12 @@ view.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-x]')){S.lista=S.lista.filter(l=>l.id!==b.dataset.x);save();render();return}
  if(b=t.closest('[data-gx]')){S.gastos=S.gastos.filter(g=>g.id!==b.dataset.gx);save();render();return}
  if(b=t.closest('[data-sug]')){addToList([b.dataset.sug],'balance');return}
- if(t.id==='sugAll'){const H=have();const cv=coverage(H);addToList(Object.keys(GR).filter(g=>cv[g].c<1).map(g=>SUGG[g].filter(k=>!H.has(k)).sort((a,b)=>P(a)-P(b))[0]).filter(Boolean),'balance');return}
+ if(t.id==='sugAll'){const H=have();const cv=coverage(H);addToList(Object.keys(GR).filter(g=>cv[g].c<1).map(g=>SUGG[g].filter(k=>!H.has(k)&&!banned().has(k)).sort((a,b)=>P(a)-P(b))[0]).filter(Boolean),'balance');return}
  if(b=t.closest('[data-pc]')){const[id,c]=b.dataset.pc.split('|');const p=S.perfiles.find(x=>x.id===id);if(p){p.c=p.c.includes(c)?p.c.filter(x=>x!==c):[...p.c,c];save();render()}return}
  if(b=t.closest('[data-pd]')){S.perfiles=S.perfiles.filter(x=>x.id!==b.dataset.pd);save();render();return}
  if(t.id==='addP'){S.perfiles.push({id:uid(),n:'Persona '+(S.perfiles.length+1),c:[]});save();render();return}
  if(t.id==='gen'){genMenu();toast('Menú listo');return}
- if(b=t.closest('[data-sw]')){const[i,j]=b.dataset.sw.split('-').map(Number);const pool=j===0?R.filter(r=>r.g.includes('desayuno')):R.filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const usedN=new Set(S.menu.days.flat().filter(Boolean).map(s=>s.n));const x=pick(pool,have(),usedN,expiring());if(x){const old=S.menu.days[i][j].n;S.menu.days[i][j]={n:x.r.n};const nx=S.menu.days[i+1];if(j===2&&nx&&nx[1]&&nx[1].left&&nx[1].n===old){nx[1]=x.r.g.includes('tupper')?{n:x.r.n,left:true}:{n:pick(R.filter(r=>r.g.includes('tupper')),have(),usedN,expiring()).r.n}}save();render()}return}
+ if(b=t.closest('[data-sw]')){const[i,j]=b.dataset.sw.split('-').map(Number);const pool=j===0?RA().filter(r=>r.g.includes('desayuno')):RA().filter(r=>!r.g.includes('desayuno')||r.g.includes('tupper'));const usedN=new Set(S.menu.days.flat().filter(Boolean).map(s=>s.n));const x=pick(pool,have(),usedN,expiring());if(x){const old=S.menu.days[i][j].n;S.menu.days[i][j]={n:x.r.n};const nx=S.menu.days[i+1];if(j===2&&nx&&nx[1]&&nx[1].left&&nx[1].n===old){nx[1]=x.r.g.includes('tupper')?{n:x.r.n,left:true}:{n:pick(RA().filter(r=>r.g.includes('tupper')),have(),usedN,expiring()).r.n}}save();render()}return}
  if(t.id==='menuList'){const H=have();const s=new Set();S.menu.days.flat().forEach(x=>{if(x&&!x.left){R.find(r=>r.n===x.n).i.forEach(z=>{if(!slotOk(z,H))s.add(z.split('|')[0])})}});addToList([...s],'menú');return}
  if(t.id==='copyM'){const lab=['Desayuno','Comida','Cena'];copy(S.menu.days.map((d,i)=>dayName(S.menu.week,i)+'\n'+d.map((s,j)=>`  ${lab[j]}: ${s?(s.left?'Sobras: ':'')+s.n:'—'}`).join('\n')).join('\n'));return}
  if(t.id==='copyL'){copy(listText());return}
@@ -588,14 +619,40 @@ view.addEventListener('change',e=>{const t=e.target,d=t.dataset;let it;
  if(d.pn&&(it=S.perfiles.find(x=>x.id===d.pn))){it.n=t.value.trim()||it.n;save();return}
  if(t.id==='presu'){S.presu=Math.max(0,+t.value||0);save();render()}});
 view.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='budF'){const B=+$('#budIn').value||0;if(B>0){S.dinero=B;save(false);showPlan(planBudget(B))}return}
  if(f.id==='lForm'){const v=$('#lIn').value;const k=findKey(v);if(k)addToList([k]);else if(v.trim()){S.lista.push({id:uid(),k:null,n:v.trim(),q:'',st:'super',pr:0,done:false});save();render()}return}
  if(f.id==='gForm'){const amt=+$('#gAmt').value;if(amt>0){S.gastos.push({id:uid(),d:$('#gD').value||today(),amt,st:$('#gSt').value});save();render();toast('Gasto guardado')}}});
 const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado')}catch(__){toast('No se pudo copiar')}ta.remove()}};
 
+// ---------- Perfil: controles compartidos (vista y bienvenida)
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tog],[data-hog]');if(!b)return;
+ if(b.dataset.hog){S.hogar=+b.dataset.hog;b.parentNode.querySelectorAll('[data-hog]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else{const[f,v]=b.dataset.tog.split('|');const a=S[f]||[];S[f]=a.includes(v)?a.filter(x=>x!==v):[...a,v];b.setAttribute('aria-pressed',S[f].includes(v))}
+ save();if(sheet.hidden)render();else{renderFridge()}});
+document.addEventListener('change',e=>{if(e.target.id==='kcalIn'){S.kcal=Math.max(0,+e.target.value||0)||null;save();if(sheet.hidden)render()}});
+// Presupuesto: qué comprar con lo que tienes
+const SWAP={pollo_pechuga:'pollo_muslo',bistec:'carne_molida',queso_oaxaca:'queso_fresco',queso_manchego:'queso_fresco',tilapia:'sardina',champinon:'calabacita',pimiento:'calabacita',aguacate:null};
+const planBudget=B=>{const H=have(),Ban=banned(),m=mult();let days=S.menu&&S.menu.days;
+ if(!days){const keep=S.menu;genMenu(true);days=S.menu.days;S.menu=keep}
+ const uses={};days.flat().forEach(x=>{if(!x||x.left)return;const r=R.find(z=>z.n===x.n);r&&r.i.forEach(z=>{if(slotOk(z,H))return;const k=z.split('|').find(k=>!Ban.has(k));if(k)uses[k]=(uses[k]||0)+1})});
+ const cv=coverage(H);for(const g in GR)if(cv[g].c<1){const k=SUGG[g].find(k=>!H.has(k)&&!Ban.has(k));if(k&&!uses[k])uses[k]=1}
+ let items=Object.keys(uses).map(k=>({k,u:uses[k]}));const cost=it=>P(it.k)*m;const tot=a=>a.reduce((x,i)=>x+cost(i),0);const swaps=[];
+ if(tot(items)>B){items=items.map(it=>{const w=SWAP[it.k];if(w&&!Ban.has(w)&&!items.some(o=>o.k===w)){swaps.push([it.k,w]);return{k:w,u:it.u}}return it})}
+ const pr=it=>{const g=GOF[it.k];return it.u*(g==='l'||g==='v'?1.6:g==='c'?1.3:it.k==='huevo'?1.5:1)/cost(it)};
+ const sorted=[...items].sort((a,b)=>pr(b)-pr(a));const buy=[],drop=[];let acc=0;for(const it of sorted){if(acc+cost(it)<=B){buy.push(it);acc+=cost(it)}else drop.push(it)}
+ return{buy,drop,acc,swaps,B,m}};
+const showPlan=pl=>{openSheet(pl.drop.length?`Con ${money(pl.B)} te alcanza para lo esencial`:`Te alcanza y te sobran ${money(pl.B-pl.acc)}`,`<p class="note">Basado en ${S.menu?'tu menú semanal':'un menú balanceado de 7 días'}, lo que ya tienes en el refri y ${S.hogar||1} persona${(S.hogar||1)>1?'s':''}. Precios aproximados${Object.keys(S.precios).length?' y los tuyos':''}.</p>
+ ${pl.swaps.length?`<p class="warn">Para ahorrar cambié: ${pl.swaps.map(([a,b])=>esc(nm(a)+' → '+nm(b))).join(', ')}.</p>`:''}
+ <div class="panel" style="margin-top:10px">${pl.buy.sort((a,b)=>(GOF[a.k]||'z').localeCompare(GOF[b.k]||'z')).map(it=>`<div class="li"><i class="dot" style="background:${GR[GOF[it.k]]?GR[GOF[it.k]][1]:'#999'}"></i><span class="nm">${esc(nm(it.k))} <span class="note">${pl.m>1?pl.m+' × ':''}${esc(C[it.k][3])} · en ${it.u} receta${it.u>1?'s':''}</span></span><span class="pr">${money(P(it.k)*pl.m)}</span></div>`).join('')||'<p class="note">No hace falta comprar nada para el menú.</p>'}
+ <div class="total"><span>Total</span><span>${money(pl.acc)} de ${money(pl.B)}</span></div></div>
+ ${pl.drop.length?`<p class="note">No alcanzó para: ${esc(pl.drop.map(i=>nm(i.k)).join(', '))}. Cámbialos por frijol, huevo o lo que ya tengas.</p>`:''}
+ <div class="row"><button class="btn g" type="button" id="planAdd">Agregar ${pl.buy.length} a mi lista</button></div>`);
+ $('#planAdd').onclick=()=>{addToList(pl.buy.map(i=>i.k),'presupuesto');closeSheet()}};
+
 // ---------- Hoja (panel inferior)
 const sheet=$('#sheet');
 const openSheet=(t,html)=>{$('#shT').textContent=t;$('#shB').innerHTML=html;sheet.hidden=false;$('#shX').focus()};
-const closeSheet=()=>{sheet.hidden=true};
+const closeSheet=()=>{sheet.hidden=true;try{speechSynthesis.cancel()}catch(_){}};
 $('#shX').addEventListener('click',closeSheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
@@ -656,9 +713,33 @@ const TUT=[
 let tutI=0;
 const tutHTML=()=>{if(tutI<0)return `<div class="tut"><div class="ill">${ILL('<circle cx="100" cy="48" r="22" fill="#fff"/><path d="M58 112c4-28 22-40 42-40s38 12 42 40z" fill="#fff"/><path d="M140 30l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#e9835a"/>')}</div><h3>Bienvenida, bienvenido</h3><p>¿Cómo te llamas? Así la app te saluda cada vez que la abras.</p><input id="nmIn" value="${esc(S.nombre||'')}" placeholder="Tu nombre" aria-label="Tu nombre" style="width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0 12px"><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="tVid">Ver video (1 min)</button><button class="btn y" type="button" id="tName">Continuar</button></div></div>`;
  const[t,p,ill]=TUT[tutI];return `<div class="tut"><div class="ill">${ill}</div><h3>${t}</h3><p>${p}</p><div class="tdots">${TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="tPrev" ${tutI?'':'disabled'}>Atrás</button><button class="btn" type="button" id="tVid">Ver video</button><button class="btn y" type="button" id="tNext">${tutI<TUT.length-1?'Siguiente':'Empezar'}</button></div></div>`};
+const OB=[
+ ()=>`<h3>Hola, bienvenida o bienvenido</h3><p>Esta app es gratis y está basada en guías de alimentación saludable. ¿Cómo te llamas?</p><input id="nmIn" value="${esc(S.nombre||'')}" placeholder="Tu nombre" aria-label="Tu nombre" style="width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0 4px">`,
+ ()=>`<h3>¿Para quién cocinas?</h3><p class="note">Así ajusto porciones y costos.</p>${hogF()}`,
+ ()=>`<h3>¿Qué te gusta comer?</h3><p class="note">Elige las que quieras.</p>${gusF()}`,
+ ()=>`<h3>¿Qué no te gusta?</h3><p class="note">No te lo voy a proponer.</p>${nogF()}`,
+ ()=>`<h3>¿Alguna alergia?</h3><p class="note">Las recetas que lo llevan desaparecen por completo. Si no hay, sigue.</p>${algF()}`,
+ ()=>`<h3>Tu salud</h3><p class="note">Opcional. Ajusta las recetas y te da avisos basados en guías.</p><div class="filters" style="margin:6px 0 10px">${Object.keys(COND).map(c=>`<button class="f" type="button" data-pc="${esc(S.perfiles[0].id)}|${c}" aria-pressed="${S.perfiles[0].c.includes(c)}">${COND[c].n}</button>`).join('')}</div>${kcalF()}`,
+ ()=>`<h3>¿Cuánto gastas en comida a la semana?</h3><p class="note">Te aviso cuánto llevas y cuánto ahorras.</p><input id="obPre" type="number" inputmode="decimal" min="0" value="${S.presu||''}" placeholder="Ej. 800" aria-label="Presupuesto semanal" style="width:10em;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)">`];
+let obI=0;
+const obHTML=()=>`<div class="ob">${OB[obI]()}<div class="tdots">${OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="obPrev" ${obI?'':'disabled'}>Atrás</button><button class="btn y" type="button" id="obNext">${obI<OB.length-1?'Siguiente':'Listo'}</button></div></div>`;
+const openOB=()=>{obI=0;openSheet('Tu perfil',obHTML());setMenu(false)};
+const obSave=()=>{const ni=$('#nmIn');if(ni)saveName(ni.value);const pi=$('#obPre');if(pi&&+pi.value>0)S.presu=+pi.value;save()};
+$('#shB').addEventListener('click',e=>{const id=e.target.id;if(id==='obNext'){obSave();if(obI<OB.length-1){obI++;$('#shB').innerHTML=obHTML()}else{S.ob=true;save();render();tutI=0;openSheet('¿Cómo se usa?',tutHTML())}}else if(id==='obPrev'&&obI>0){obSave();obI--;$('#shB').innerHTML=obHTML()}
+ const pc=e.target.closest('.ob [data-pc]');if(pc){const[pid,c]=pc.dataset.pc.split('|');const p=S.perfiles.find(x=>x.id===pid);if(p){p.c=p.c.includes(c)?p.c.filter(x=>x!==c):[...p.c,c];pc.setAttribute('aria-pressed',p.c.includes(c));save()}}});
 const openTut=()=>{tutI=S.nombre?0:-1;openSheet('¿Cómo se usa?',tutHTML());setMenu(false)};
 const VIDSRC='como-se-usa.mp4';
-const showVid=()=>{$('#shT').textContent='Video: cómo se usa';$('#shB').innerHTML=`<video class="vid" src="${VIDSRC}" controls autoplay muted playsinline></video><p class="note">Grabado de la app real, sin sonido.</p><div class="row" style="justify-content:flex-end"><button class="btn y" type="button" id="tBack">Volver a la guía</button></div>`};
+const CUES=[[0.81, "¿Qué cocino? es totalmente gratis: sin anuncios, sin cuentas"], [5.86, "Primero, tu perfil: escribe tu nombre"], [9.2, "¿Para quién cocinas? Ajusta porciones y costos"], [13.21, "Lo que te gusta…"], [15.19, "…y lo que no te gusta"], [17.35, "Alergias: esas recetas desaparecen por completo"], [21.44, "Salud: diabetes, presión, colesterol, embarazo o deportista"], [26.41, "Tu presupuesto semanal para ahorrar"], [29.61, "Una guía rápida (y este video) en el menú"], [33.25, "Empieza con tu refri vacío"], [35.78, "Escribe lo que tienes, separado por comas"], [40.17, "El plato te muestra qué grupo de alimentos te falta"], [44.56, "Recetas que puedes hacer ya, ajustadas a tu perfil"], [49.12, "Guarda tus favoritas"], [51.21, "Menú semanal: la cena de hoy es tu tupper de mañana"], [55.59, "¿Cuánto dinero tienes? Te digo qué comprar"], [61.76, "Tu lista por tienda: mándala por WhatsApp"], [65.41, "Al volver del súper, escanea tu ticket: refri, precios y gasto al día"], [71.12, "Hecha para su familia y para quien la necesite"], [75.14, "Basada en las guías de alimentación más actuales"], [79.3, "Gratis, para siempre. ¡A cocinar!"]];
+let vidVoice=true;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();return vs.find(v=>/es-MX/i.test(v.lang))||vs.find(v=>/es-US/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}catch(_){return null}};
+const showVid=()=>{const tts='speechSynthesis' in window;$('#shT').textContent='Video: cómo se usa';$('#shB').innerHTML=`<video class="vid" id="vidEl" src="${VIDSRC}" controls autoplay muted playsinline></video><div class="row" style="justify-content:space-between;margin-top:10px">${tts?`<button class="btn s" type="button" id="vidV" aria-pressed="true">Voz: activada</button>`:'<span class="note">Tu navegador no tiene voz; el video trae subtítulos.</span>'}<button class="btn y" type="button" id="tBack">Volver a la guía</button></div><p class="note">Grabado de la app real. La voz es la de tu propio aparato, en español; si suena rara, apágala y quedan los subtítulos.</p>`;
+ const v=$('#vidEl');if(!tts)return;const said=new Set();let voice=pickVoice();try{speechSynthesis.onvoiceschanged=()=>{voice=pickVoice()}}catch(_){}
+ const say=t=>{if(!vidVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[…()]/g,' '));u.lang=voice?voice.lang:'es-MX';if(voice)u.voice=voice;u.rate=1.05;speechSynthesis.speak(u)}catch(_){}};
+ v.addEventListener('timeupdate',()=>{const ct=v.currentTime;CUES.forEach((c,i)=>{if(ct>=c[0]&&ct<c[0]+1.2&&!said.has(i)){said.add(i);say(c[1])}})});
+ v.addEventListener('seeked',()=>{said.clear();CUES.forEach((c,i)=>{if(c[0]<v.currentTime-1.2)said.add(i)});try{speechSynthesis.cancel()}catch(_){}});
+ v.addEventListener('pause',()=>{try{speechSynthesis.pause()}catch(_){}});v.addEventListener('play',()=>{try{speechSynthesis.resume()}catch(_){}});
+ $('#vidV').onclick=e=>{vidVoice=!vidVoice;e.target.textContent='Voz: '+(vidVoice?'activada':'apagada');e.target.setAttribute('aria-pressed',vidVoice);if(!vidVoice)try{speechSynthesis.cancel()}catch(_){}};
+ const stop=()=>{try{speechSynthesis.cancel()}catch(_){}};$('#shX').addEventListener('click',stop,{once:true});$('#tBack').addEventListener('click',stop,{once:true})};
 const saveName=v=>{v=(v||'').trim().slice(0,40);S.nombre=v;if(v&&S.perfiles[0]&&(S.perfiles[0].n==='Yo'||!S.perfiles[0].n))S.perfiles[0].n=v.split(' ')[0];save();render()};
 $('#shB').addEventListener('click',e=>{const id=e.target.id;if(id==='tVid'){const ni=$('#nmIn');if(ni&&ni.value.trim())saveName(ni.value);showVid();return}if(id==='tBack'){$('#shT').textContent='¿Cómo se usa?';tutI=Math.max(0,tutI);$('#shB').innerHTML=tutHTML();return}if(id==='tName'){saveName($('#nmIn').value);tutI=0;$('#shB').innerHTML=tutHTML();return}if(id==='nmOk'){saveName($('#nmIn').value);closeSheet();toast(S.nombre?`Listo, ${S.nombre}`:'Nombre borrado');return}});
 $('#shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nmIn'){e.preventDefault();($('#tName')||$('#nmOk')).click()}});
@@ -669,10 +750,12 @@ $('#bTheme').addEventListener('click',()=>{S.theme=S.theme==='auto'?'dark':S.the
 applyTheme();
 addEventListener('scroll',()=>mBtn.classList.toggle('mini',scrollY>120),{passive:true});
 $('#shB').addEventListener('click',e=>{if(e.target.id==='tNext'){if(tutI<TUT.length-1){tutI++;$('#shB').innerHTML=tutHTML()}else{S.tut=true;save(false);closeSheet()}}else if(e.target.id==='tPrev'&&tutI>0){tutI--;$('#shB').innerHTML=tutHTML()}});
-$('#bTut').addEventListener('click',openTut);
-const openAbout=()=>{setMenu(false);openSheet('Acerca de',`<p><b>¿Qué cocino?</b> está hecha para comer bien con poco tiempo, gastar menos y no tirar comida.</p>
- <p class="note">Recetas mexicanas sencillas, Plato del Bien Comer (Guías Alimentarias 2023) y avisos de salud basados en guías de la ADA 2026, AHA/ACC 2025 y FDA. Es orientación general y no sustituye una consulta médica o con nutriólogo.</p>
- <p class="note">Tus datos se quedan en tu aparato; nadie más los ve. Los precios de referencia son aproximados; los tuyos salen de tus tickets.</p><p class="note">Versión 3 · diciembre 2026</p>`)};
+$('#bTut').addEventListener('click',openTut);$('#bOB').addEventListener('click',openOB);
+const openAbout=()=>{setMenu(false);openSheet('Acerca de',`<p><b>¿Qué cocino?</b> la hizo el Dr. Eduardo Mustieles, principalmente para su familia, pero es para quien la necesite. Es <b>totalmente gratis</b>: sin anuncios, sin cuentas y sin cobros.</p>
+ <p>Está respaldada por las guías de alimentación saludable más actuales:</p>
+ <ul class="note" style="padding-left:18px"><li>Guías Alimentarias 2023 para la población mexicana y Plato del Bien Comer (Secretaría de Salud).</li><li>Estándares de Atención en Diabetes 2026 (Asociación Americana de Diabetes).</li><li>Guía de presión arterial 2025 (AHA/ACC).</li><li>Prevención de Listeria en el embarazo (FDA).</li><li>Nutrición para el deporte (ACSM y Academia de Nutrición, 2016).</li></ul>
+ <p class="note">Es orientación general y no sustituye una consulta médica o con nutriólogo.</p>
+ <p class="note">Tus datos se quedan en tu aparato; nadie más los ve. Los precios de referencia son aproximados; los tuyos salen de tus tickets.</p><p class="note">Versión 5 · diciembre 2026</p>`)};
 $('#bAbout').addEventListener('click',openAbout);
 
 // ---------- Claude (opcional, con internet)
@@ -696,7 +779,7 @@ function setupAI(){const box=$('#aiBox');if(!box||!sample)return;box.hidden=fals
  }catch(_){}})();
 
 render();
-if(!S.tut)setTimeout(openTut,300);
+if(!S.ob&&!S.tut)setTimeout(openOB,300);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 }
 </script>
