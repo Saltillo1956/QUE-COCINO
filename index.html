@@ -85,7 +85,41 @@ h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacin
 .menu{top:66px}
 @media(max-width:600px){.qb{flex-direction:column;gap:2px;font-size:12px;padding:4px 2px}.qnav .menuBtn{padding:8px 12px;flex-direction:column;gap:3px;font-size:12px}.qnav .menuBtn #menuCur{display:block}}
 body.compact .fridge .add,body.compact .fridge .tools,body.compact .fridge .mags,body.compact .fridge .quick,body.compact .fridge .plate,body.compact .fridge .demo{display:none!important}
-body.compact .fridge{padding-top:14px;padding-bottom:14px}
+body.compact .fridge{padding-top:10px;padding-bottom:10px}
+body.compact .fridge h1{font-size:24px}body.compact .fridge .sub{display:none}
+.fpanel{background:var(--red);color:#fff;border-radius:18px;padding:14px 14px 16px;margin:0 0 14px}
+.fpanel .add{margin-top:0}.fpanel .tools{margin-top:10px}.fpanel .mags{margin-top:12px;min-height:0}
+.home{max-width:640px;margin:0 auto}.home h2{font-size:28px}
+#bVoz{flex-basis:100%;min-height:50px;font-size:16px}
+.big3{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.bigc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px 16px;cursor:pointer;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.bigc:hover{border-color:var(--red)}.bigc:focus-visible{outline:3px solid var(--corn);outline-offset:2px}
+.bigc .ic{flex:none;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--corn) 22%,var(--card))}
+.bigc b{display:block;font-size:19px;line-height:1.2}.bigc span.d{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.bigc.main{background:var(--red);color:#fff;border-color:var(--red)}.bigc.main span.d{color:rgba(255,255,255,.85)}.bigc.main .ic{background:rgba(255,255,255,.16)}
+.step{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--corn);margin:0 0 6px}
+.money{display:flex;align-items:center;gap:8px;margin:14px 0}.money span{font-size:34px;font-weight:800}
+.money input{font-size:34px;font-weight:800;width:100%;max-width:260px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.money input:focus{outline:none;border-color:var(--corn)}
+.stack{display:flex;flex-direction:column;gap:10px;margin:16px 0}.stack .btn{width:100%;min-height:54px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pill{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.dsel{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px 0;padding-bottom:2px}.dsel::-webkit-scrollbar{display:none}
+.dsel button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;min-width:58px;cursor:pointer;color:var(--ink);font-weight:700;line-height:1.15}
+.dsel button small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.dsel button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.dsel button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.meal{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;margin:0 0 10px}
+.meal .w{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.meal .n{display:block;font-size:17px;font-weight:700;color:var(--ink);background:none;border:0;padding:2px 0 0;text-align:left;cursor:pointer}
+.meal .n:hover{text-decoration:underline}.meal.sn{background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.meal .sw{flex:none;border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 10px;cursor:pointer;color:var(--mut);font-size:13px;min-height:36px}
+details.more{margin:14px 0}details.more>summary{cursor:pointer;color:var(--mut);font-weight:600;padding:8px 0}
+.today{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);margin:6px 0 12px}
+.today .t1{font-weight:700;margin-bottom:6px}
+.ing{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}.ing li{border-radius:999px;padding:5px 11px;font-size:14px;background:var(--chip)}
+.ing li.no{background:var(--badbg);color:var(--bad)}
+.li{flex-wrap:nowrap!important;align-items:center}.li .nm{flex:1 1 auto;min-width:0}.li .pr{display:flex;align-items:center;gap:2px;color:var(--mut)}.prin{width:4.6em!important;min-width:4.6em;flex:none;border:1px solid transparent;background:transparent;font-size:15px;text-align:right;padding:4px;border-radius:8px;color:var(--ink)}.prin:focus{border-color:var(--line);background:var(--card)}
+a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center}a.btn.g{color:light-dark(#fff,#0f1f15)}
+.rsteps{padding-left:20px;margin:8px 0}.rsteps li{margin:6px 0}
 .fnote{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .opt2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0 18px}
 .opt2 .panel{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -215,8 +249,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <div class="top">
     <div><span class="wm">By Dr. Eduardo Mustieles</span><h1>¿Qué cocino?</h1><p class="sub"><b id="hola"></b>Dime qué hay en tu refri y te digo qué preparar.</p></div>
   </div>
+  <div id="fhome" hidden><div id="fbox">
   <form class="add" id="addForm" autocomplete="off">
-    <input id="addIn" list="catList" placeholder="Escribe ingredientes: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
+    <input id="addIn" list="catList" placeholder="Escribe: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
     <button class="btn y" type="submit">Agregar al refri</button>
   </form>
   <div class="tools"><button class="btn s y" type="button" id="bVoz">🎤 Platica conmigo (voz)</button><button class="btn s ghost" type="button" id="bTicket">Escanear ticket</button><button class="btn s ghost" type="button" id="bPick">Agregar tocando</button><button class="btn s ghost" type="button" id="bFoto">Foto de mi comida</button></div>
@@ -224,20 +259,20 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <datalist id="catList"></datalist>
   <div class="mags" id="mags"></div>
   <div class="quick" id="quick" aria-label="Agregar rápido"></div>
+  </div></div>
   </div>
   <aside class="plate" id="plate" aria-label="Balance de tu refri" tabindex="0" role="button" aria-expanded="false"><svg id="plateSvg" viewBox="-110 -110 220 220" role="img" aria-label="Plato del bien comer con lo que tienes"></svg><div><b id="plateT">Tu plato</b><span class="more">Toca para ver qué grupo te falta</span><ul id="plateL"></ul></div></aside>
   </div>
   <div class="demo" id="demo" hidden><span>Estos ingredientes son de ejemplo para que veas cómo funciona.</span><button class="btn s ghost" id="clearDemo" type="button">Empezar con mi refri vacío</button></div>
 </header>
-<nav class="qnav" id="qnav" aria-label="Secciones principales"><div class="qin"><button type="button" class="qb" data-go="refri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5v3M9 13v4"/></svg><span>Mi refri</span></button><button type="button" class="qb" data-go="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Menú</span></button><button type="button" class="qb" data-go="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg><span>Lista</span></button><button type="button" class="qb" data-go="recetas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/></svg><span>Recetas</span></button><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span id="menuCur">Más</span></button></div></nav>
+<nav class="qnav" id="qnav" aria-label="Secciones principales"><div class="qin"><button type="button" class="qb" data-go="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></button><button type="button" class="qb" data-go="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Mi menú</span></button><button type="button" class="qb" data-go="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg><span>Mi lista</span></button><button type="button" class="qb" data-go="refri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5v3M9 13v4"/></svg><span>Mi refri</span></button><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span id="menuCur">Más</span></button></div></nav>
 <div class="menu" id="menu" hidden><div class="tabs" role="tablist" id="tabs" aria-orientation="vertical">
-  <button class="tab" role="tab" data-t="perfiles">Mi perfil</button>
-  <button class="tab" role="tab" data-t="lista">Lista de compras <b id="nL"></b></button>
-  <button class="tab" role="tab" data-t="menu">Menú semanal</button>
-  <button class="tab" role="tab" data-t="refri">Mi refri</button>
+  <button class="tab" role="tab" data-t="inicio">Inicio</button>
   <button class="tab" role="tab" data-t="recetas">Recetas <b id="nR"></b></button>
+  <button class="tab" role="tab" data-t="perfiles">Mi perfil</button>
   <button class="tab" role="tab" data-t="gasto">Gasto y ahorro</button>
   <button class="tab" role="tab" data-t="balance">Dieta balanceada</button>
+  <span hidden><b id="nL"></b></span>
 </div><div class="mfoot"><button class="mlink" type="button" id="bTut">¿Cómo se usa? (con video)</button><button class="mlink" type="button" id="bName">Mi nombre</button><button class="mlink" type="button" id="bOB">Repetir bienvenida</button><button class="mlink" type="button" id="bSync">Pasar mis datos a otro aparato</button><button class="mlink" type="button" id="bTheme">Tema: <span id="themeL">automático</span></button><button class="mlink" type="button" id="bAbout">Acerca de</button><div id="topBtns"></div></div></div>
 <main id="view"></main>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h2 id="shT" style="margin:0"></h2><button class="btn s" id="shX" aria-label="Cerrar">Cerrar</button></div><div id="shB"></div></div></div>
@@ -514,7 +549,7 @@ const findKey=t=>{const q=norm(t);if(!q)return null;let h=IDX.find(x=>x[0]===q);
 // ---------- Estado
 const KEY='quecocino.v1';
 const fresh=()=>{const t=today();const it=(k,d)=>({id:uid(),k,n:nm(k),q:'',add:t,exp:addDays(t,d)});
- return {v:1,at:0,demo:false,refri:[],lista:[],gastos:[],presu:800,menu:null,tab:'lista',filt:[]}};
+ return {v:1,at:0,demo:false,refri:[],lista:[],gastos:[],presu:800,menu:null,tab:'inicio',filt:[]}};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.v)S=fresh();
@@ -716,17 +751,7 @@ V.recetas=()=>fNote()+V._rec();V._rec=()=>{const H=have(),E=expiring();
  <div class="panel" id="aiBox" hidden><div class="row" style="justify-content:space-between"><div><b>¿Quieres más ideas?</b><div class="note">Claude propone recetas nuevas con tu refri (necesita internet).</div></div><button class="btn g" id="aiBtn">Pedir ideas a Claude</button></div><div class="ai" id="aiOut"></div></div>
  <div class="grid">${L.length?L.map(card).join(''):'<p class="note">Ninguna receta cumple esos filtros. Quita alguno.</p>'}</div>`};
 
-V.refri=()=>{const items=[...S.refri].sort((a,b)=>a.exp.localeCompare(b.exp));const E=items.filter(i=>status(i)!=='ok');
- return `<h2>${E.length?`${E.length} cosa${E.length>1?'s':''} por usar pronto`:'Todo tu refri está en buen estado'}</h2>
- <p class="lead">Las fechas se calculan solas al agregar; corrígelas con la fecha del empaque. Pollo, carne molida y pescado crudos duran 1–2 días en refri: si no los vas a usar, congélalos el mismo día.</p>
- <div class="panel scroll"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Caduca</th><th>Quedan</th><th></th></tr></thead><tbody>
- ${items.map(i=>{const d=daysTo(i.exp);const st=status(i);return `<tr><td>${esc(i.n)}${i.k?'':' <span class="tag">no está en recetas</span>'}</td>
- <td><input data-q="${esc(i.id)}" value="${esc(i.q)}" placeholder="ej. 1 kg" aria-label="Cantidad de ${esc(i.n)}" size="8"></td>
- <td><input type="date" data-e="${esc(i.id)}" value="${esc(i.exp)}" aria-label="Fecha de caducidad de ${esc(i.n)}"></td>
- <td class="n"><span class="tag ${st==='ok'?'ok':'soon'}" ${st==='bad'?'style="background:var(--badbg);color:var(--bad)"':''}>${d<0?'Caducó: revisa':d===0?'Hoy':d+' días'}</span></td>
- <td><button class="btn s" data-rm="${esc(i.id)}">Lo usé</button></td></tr>`}).join('')||'<tr><td colspan="5">Vacío. Agrega ingredientes arriba.</td></tr>'}
- </tbody></table></div>
- <p class="note">Lo caducado no cuenta para las recetas. Ante la duda (olor, color, textura o empaque inflado), mejor deséchalo.</p>`};
+
 
 const chipsF=(field,opts)=>`<div class="filters" style="margin:6px 0 0">${opts.map(([v,l])=>`<button type="button" class="f" data-tog="${field}|${v}" aria-pressed="${(S[field]||[]).includes(v)}">${esc(l)}</button>`).join('')}</div>`;
 const hogF=()=>`<div class="filters" style="margin:6px 0 0">${HOG.map(([n,l])=>`<button type="button" class="f" data-hog="${n}" aria-pressed="${(S.hogar||1)===n}">${l}</button>`).join('')}</div>`;
@@ -768,32 +793,17 @@ V.balance=()=>{const H=have();const cv=coverage(H);const falt=Object.keys(GR).fi
  <p class="note"><a href="https://www.imss.gob.mx/salud-en-linea/platobiencomer">Plato del Bien Comer (IMSS)</a></p></div></div></div>`};
 V.lista=()=>{const by={};for(const l of S.lista)(by[l.st]=by[l.st]||[]).push(l);
  const tot=S.lista.filter(l=>!l.done).reduce((a,l)=>a+(+l.pr||0),0);const got=S.lista.filter(l=>l.done);
- return `${S.menu&&S.menu.kind==='presu'?`<div class="panel fnote" style="border-color:var(--ok)"><span><b>Con estas compras ya armé tu menú de la semana</b> (presupuesto ${money(S.menu.B)}).</span><button class="btn g" type="button" data-go="menu">Ver mi menú</button></div>`:''}<div class="panel bud"><div><b>¿Cuánto dinero tienes para la comida?</b><div class="note">Te armo un menú de 7 días con proteína y la lista de compras para ${(S.hogar||1)===1?'ti':(S.hogar||1)+' personas'}.</div></div><form class="row" id="budF" style="margin:0"><input id="budIn" type="number" inputmode="decimal" min="0" placeholder="Ej. 800" value="${S.dinero||''}" aria-label="Dinero disponible" style="width:8em"><button class="btn y">¿Qué compro?</button></form></div>
- <div class="two"><div><h2>${S.lista.length?`Lista: ${S.lista.filter(l=>!l.done).length} pendientes, ~${money(tot)}`:'Tu lista está vacía'}</h2>
- <p class="lead">Los precios marcados “tu precio” salen de tus tickets o de lo que corregiste; los demás son referencia aproximada (dic 2026, norte de México). Escanea tus tickets para que se vuelvan reales. Verduras y fruta suelen salir más baratas en mercado o frutería.</p>
+ return `<div class="two"><div><h2>${S.lista.length?`Lista: ${S.lista.filter(l=>!l.done).length} pendientes, ~${money(tot)}`:'Tu lista está vacía'}</h2>
+ <p class="lead">Separada por tienda. Palomea lo que vayas comprando. Precios aproximados${Object.keys(S.precios).length?' (y los tuyos, de tus tickets)':''}.</p>${S.lista.length?'':'<div class="stack"><button class="btn y" type="button" data-hwgo="1">Armar mi menú con mi dinero</button></div>'}
  <div class="panel">${Object.keys(ST).filter(s=>by[s]).map(s=>`<div class="store"><h3><span>${esc(ST[s])}</span><span>${money(by[s].reduce((a,l)=>a+(l.done?0:+l.pr||0),0))}</span></h3>
  ${by[s].map(l=>`<div class="li ${l.done?'done':''}"><input type="checkbox" data-ck="${esc(l.id)}" ${l.done?'checked':''} aria-label="Comprado: ${esc(l.n)}"><span class="nm">${esc(l.n)} <span class="note">${esc(l.q)}${l.why?' · '+esc(l.why):''}</span></span>
- <select data-st="${esc(l.id)}" aria-label="Tienda">${Object.keys(ST).map(k=>`<option value="${k}" ${k===l.st?'selected':''}>${esc(ST[k].split(' (')[0])}</option>`).join('')}</select>
- ${l.k&&S.precios[l.k]?'<span class="tag ok" title="Precio aprendido de tus compras">tu precio</span>':''}<input type="number" inputmode="decimal" min="0" data-pr="${esc(l.id)}" value="${esc(l.pr)}" aria-label="Precio de ${esc(l.n)}" style="width:5.5em"><button class="btn s" data-x="${esc(l.id)}" aria-label="Quitar">×</button></div>`).join('')}</div>`).join('')||'<p class="note">Agrega faltantes desde Recetas o Menú semanal, o escribe aquí abajo.</p>'}
+ <span class="pr">$<input type="number" inputmode="decimal" min="0" data-pr="${esc(l.id)}" value="${esc(l.pr)}" aria-label="Precio de ${esc(l.n)}" class="prin"></span><button class="btn s" data-x="${esc(l.id)}" aria-label="Quitar">×</button></div>`).join('')}</div>`).join('')||'<p class="note">Agrega faltantes desde Recetas o Menú semanal, o escribe aquí abajo.</p>'}
  <form id="lForm" class="row" style="margin-top:12px"><input id="lIn" list="catList" placeholder="Agregar producto" aria-label="Agregar producto a la lista" style="flex:1 1 200px"><button class="btn">Agregar</button></form>
  <div class="total"><span>Total estimado</span><span>${money(tot)}</span></div></div></div>
  <div><div class="panel"><b>Cuando regreses del súper</b><p class="note">Marca lo que compraste y pásalo al refri. Anota cuánto pagaste en total para llevar tu gasto.</p>
  <label class="note" for="paid">Pagué en total (MXN)</label><div class="row"><input id="paid" type="number" inputmode="decimal" min="0" value="${Math.round(got.reduce((a,l)=>a+(+l.pr||0),0))||''}" style="width:8em"><button class="btn g" id="toFridge" ${got.length?'':'disabled'}>Guardar ${got.length} en el refri</button></div></div>
  <div class="panel"><div class="row" style="justify-content:space-between"><b>Compartir la lista</b><span class="row" style="margin:0"><a class="btn s g" id="waL" href="https://wa.me/?text=${encodeURIComponent(listText())}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn s" id="copyL">Copiar texto</button></span></div><p class="note">Se copia agrupada por tienda para pegarla en WhatsApp o notas.</p></div></div></div>`};
 
-V.menu=()=>{const m=S.menu;
- const opts=`<div class="opt2"><div class="panel"><b>Con tu presupuesto</b><p class="note">Dime cuánto dinero tienes para la comida; te digo qué comprar y con eso armo tu menú.</p><button class="btn y" type="button" data-go="lista" data-focus="budIn">${m&&m.kind==='presu'?'Cambiar mi presupuesto':'Poner mi presupuesto'}</button></div><div class="panel"><b>Menú sugerido</b><p class="note">Un menú balanceado que aprovecha tu refri, con lo que cuesta completarlo.</p><button class="btn g" type="button" id="sug">${m&&m.kind==='sug'?'Otro menú sugerido':'Ver menú sugerido'}</button></div></div>`;
- if(!m)return `<h2>Tu menú de la semana</h2><p class="lead">21 platillos distintos en 7 días (ninguno se repite), con una colación diaria que aprovecha lo que sobra. Elige cómo armarlo:</p>${opts}`;
- const H=have();const all=new Set();m.days.forEach(d=>d.forEach(s=>{if(s&&!s.left){const r=R.find(x=>x.n===s.n);r&&r.i.forEach(z=>{if(!slotOk(z,H))all.add(z.split('|')[0])})}}));
- const lab=['Desayuno','Comida','Cena','Colación'];const presu=m.kind==='presu';
- const extra=presu?menuCost(m.days,m.buy):0;const cost=menuCost(m.days);
- const title=presu?`Tu menú con ${money(m.B)}`:(m.kind==='sug'?'Menú sugerido':'Tu menú de la semana');
- const sub=presu?(extra>0?`Esta versión usa casi todo lo de tu lista; le faltan ~${money(extra)} de cosas extra. Toca “Pasar faltantes a mi lista” si te gusta.`:`Todo sale de lo que pusiste en tu lista (~${money(m.cost||cost)}). Si no te convence, toca “Generar otro menú”: te da otra combinación con lo mismo.`):(all.size?`Completarlo cuesta aprox. ${money(cost)} (te faltan ${all.size} ingredientes).`:'Tienes todo lo necesario en tu refri.');
- return `<h2>${title}</h2><p class="lead">Desde el ${esc(parse(m.week).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}))}. ${sub}</p>
- <div class="row" style="margin-bottom:10px"><button class="btn y" id="gen">Generar otro menú</button>${(presu?extra>0:all.size)?'<button class="btn g" id="menuList">Pasar faltantes a mi lista</button>':''}<a class="btn g" href="https://wa.me/?text=${encodeURIComponent(menuText())}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn" id="copyM">Copiar menú</button></div>
- <p class="note" style="margin:0 0 14px">Ningún platillo se repite. Los puntos de cada día muestran qué grupos del Plato del Bien Comer cubre; toca “cambiar” para otra opción en ese lugar.</p>
- <div class="week">${m.days.map((d,i)=>`<div class="day"><h4>${esc(dayName(m.week,i))} ${dots(new Set(d.filter(Boolean).flatMap(s=>{const r=R.find(x=>x.n===s.n);return r?[...recG(r)]:[]})))}</h4>${d.map((s,j)=>`<div class="slot ${s&&(s.left||s.snack)?'left':''}"><em>${lab[j]}</em>${s?esc(s.left?'Sobras: '+s.n:s.n):'—'}${s&&!s.left?` <button data-sw="${i}-${j}">cambiar</button>`:''}</div>`).join('')}</div>`).join('')}</div>
- <h3 style="margin:26px 0 4px">¿Otra forma de armarlo?</h3>${opts}`};
 
 V.gasto=()=>{const wk=monday(today());const byW={};for(const g of S.gastos){const w=monday(g.d);byW[w]=(byW[w]||0)+(+g.amt||0)}
  const cur=byW[wk]||0;const p=+S.presu||0;const weeks=[];for(let i=7;i>=0;i--)weeks.push(addDays(wk,-7*i));
@@ -822,10 +832,78 @@ const genMenu=(tmp)=>{const pl=planWeek(+S.presu||450*(S.hogar||1),90,{avoid:S.m
 const varMenu=()=>{const m=S.menu;const pl=planWeek(Math.max(0,m.B-(m.cost||0))+1,120,{extra:m.buy,avoid:new Set(m.days.flat().filter(Boolean).map(x=>x.n))});if(!pl){toast('No encontré otra opción');return}m.days=pl.days;m.week=today();save();render()};
 const menuText=()=>{const lab=['Desayuno','Comida','Cena','Colación'];const m=S.menu;return (S.nombre?'Menú de '+S.nombre:'Mi menú de la semana')+(m.kind==='presu'?' (presupuesto '+money(m.B)+')':'')+'\n\n'+m.days.map((d,i)=>'*'+dayName(m.week,i)+'*\n'+d.map((x,j)=>x?`  ${lab[j]}: ${x.left?'Sobras: ':''}${x.n}`:'').filter(Boolean).join('\n')).join('\n\n')+'\n\nHecho con ¿Qué cocino?'};
 
+// ---------- Inicio: una pregunta, un paso a la vez
+const HW={step:0,B:0,pl:null,n:0,t:0};
+const mealsTxt=['Desayuno','Comida','Cena','Colación'];
+const todayIdx=m=>{const d=Math.round((parse(today())-parse(m.week))/864e5);return d>=0&&d<7?d:0};
+V.inicio=()=>{const nom=S.nombre?S.nombre.split(' ')[0]:'';
+ if(HW.step===1){const v=HW.B||S.dinero||S.presu||'';return `<div class="home"><p class="step">Paso 1 de 2</p><h2>¿Cuánto dinero tienes para la comida de la semana?</h2>
+  <p class="lead">Te propongo un menú de 7 días con lo que alcanza, sin repetir platillos, para ${(S.hogar||1)===1?'ti':(S.hogar||1)+' personas'} <button class="mlink" style="display:inline;width:auto;padding:0;min-height:0;text-decoration:underline;color:var(--mut)" type="button" data-go="perfiles">cambiar</button>.</p>
+  <form id="hwF" autocomplete="off"><div class="money"><span>$</span><input id="hwB" type="number" inputmode="numeric" min="0" step="50" value="${v}" placeholder="800" aria-label="Dinero para la comida"></div>
+  <div class="stack"><button class="btn y">Ármame un menú</button><button class="btn" type="button" data-hwgo="0">Regresar</button></div></form>
+  <p class="note">Usa lo que ya tienes en tu refri para que te alcance más.</p></div>`}
+ if(HW.step===2&&HW.pl){const pl=HW.pl;const d0=pl.days[0];return `<div class="home"><p class="step">Paso 2 de 2</p><h2>${pl.feas?`Con ${money(pl.B)} te alcanza este menú`:`Con ${money(pl.B)} no alcanza del todo`}</h2>
+  <p class="lead">${pl.feas?`Las compras salen en ~${money(pl.total)}${pl.B-pl.total>=20?` y te sobran ${money(pl.B-pl.total)}`:''}.`:`Lo más barato que encontré cuesta ~${money(pl.total)}. Puedes aceptarlo o cambiar la cantidad.`}</p>
+  <div class="pills"><span class="pill">21 platillos distintos</span><span class="pill">${pl.anim} con carne, pollo, pescado o huevo</span><span class="pill">${pl.items.length} cosas por comprar</span></div>
+  <div class="today"><div class="t1">Así se ve el primer día (${esc(dayName(today(),0))}):</div>${d0.map((x,j)=>x?`<div><span class="note">${mealsTxt[j]}:</span> ${esc(x.n)}</div>`:'').join('')}</div>
+  <details class="more"><summary>Ver los 7 días</summary>${pl.days.map((d,i)=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(dayName(today(),i))}</b>${d.map((x,j)=>x?`<div class="note">${mealsTxt[j]}: <span style="color:var(--ink)">${esc(x.n)}</span></div>`:'').join('')}</div>`).join('')}</details>
+  <h3 style="margin:18px 0 0">¿Te gusta?</h3>
+  <div class="stack"><button class="btn g" type="button" id="hwYes">Sí, me gusta</button><button class="btn" type="button" id="hwOtro">Dame otro</button><button class="btn" type="button" data-hwgo="1" style="border:0;min-height:40px;font-size:15px;color:var(--mut)">Cambiar la cantidad</button></div></div>`}
+ if(HW.step===3){return `<div class="home"><h2>¡Listo${nom?', '+esc(nom):''}!</h2><p class="lead">Guardé tu menú y agregué ${HW.n} cosas a tu lista (~${money(HW.t)}). Ve al súper con tu lista y palomea lo que compres.</p>
+  <div class="stack"><button class="btn y" type="button" data-go="lista">Ver mi lista para el súper</button><button class="btn g" type="button" data-go="menu">Ver mi menú</button>${S.menu?`<a class="btn" href="https://wa.me/?text=${encodeURIComponent(menuText())}" target="_blank" rel="noopener" style="text-align:center">Mandar el menú por WhatsApp</a>`:''}<button class="btn" type="button" data-hwgo="0" style="border:0">Volver al inicio</button></div></div>`}
+ const m=S.menu;let hoy='';if(m){const i=todayIdx(m);const d=m.days[i];if(d)hoy=`<div class="today"><div class="t1">Hoy toca (${esc(dayName(m.week,i))})</div>${d.map((x,j)=>x?`<div><span class="note">${mealsTxt[j]}:</span> <button class="mlink" type="button" data-rec="${esc(x.n)}" style="display:inline;width:auto;padding:0;min-height:0">${esc(x.n)}</button></div>`:'').join('')}</div>`}
+ const pend=S.lista.filter(l=>!l.done).length;
+ return `<div class="home"><h2>${nom?`Hola, ${esc(nom)}. `:''}¿Qué quieres hacer?</h2>
+ <div class="big3">
+  <button type="button" class="bigc main" data-hwgo="1"><span class="ic" aria-hidden="true">💵</span><span><b>Tengo dinero: ármame un menú</b><span class="d">Me dices cuánto tienes, te propongo la semana y qué comprar.</span></span></button>
+  <button type="button" class="bigc" id="hwVoz"><span class="ic" aria-hidden="true">🎤</span><span><b>Te digo qué tengo en mi refri</b><span class="d">Platícalo por voz o escríbelo, y te digo qué puedes cocinar.</span></span></button>
+  <button type="button" class="bigc" data-go="${m?'menu':'recetas'}"><span class="ic" aria-hidden="true">🍳</span><span><b>¿Qué cocino hoy?</b><span class="d">${m?'Abre tu menú de la semana.':'Recetas con lo que ya tienes.'}</span></span></button>
+ </div>${hoy}${pend?`<button type="button" class="bigc" data-go="lista" style="padding:12px 16px"><span class="ic" aria-hidden="true" style="width:40px;height:40px;font-size:20px">🛒</span><span><b style="font-size:16px">Tu lista: ${pend} pendiente${pend>1?'s':''}</b></span></button>`:''}</div>`};
+// ---------- Mi refri: una sola columna
+V.refri=()=>{const items=[...S.refri].sort((a,b)=>a.exp.localeCompare(b.exp));const soon=items.filter(i=>status(i)!=='ok');const ya=RA().filter(r=>!isSn(r)&&r.i.every(z=>slotOk(z,have()))).length;
+ return `<h2>Mi refri</h2><p class="lead">Lo que tienes en casa. Dímelo por voz o escríbelo separado por comas.</p>
+ <div class="fpanel" id="refriSlot"></div>
+ ${items.length?`<div class="stack" style="margin-top:0"><button class="btn g" type="button" data-go="recetas">¿Qué cocino con esto?${ya?` (${ya} receta${ya>1?'s':''} lista${ya>1?'s':''})`:''}</button></div>`:''}
+ ${soon.length?`<div class="panel"><b>Úsalo pronto</b>${soon.map(i=>{const d=daysTo(i.exp);return `<div class="li"><span class="nm">${esc(i.n)} <span class="note">${d<0?'ya caducó, revísalo':d===0?'caduca hoy':'en '+d+' día'+(d>1?'s':'')}</span></span><button class="btn s" data-rm="${esc(i.id)}">Lo usé</button></div>`}).join('')}</div>`:''}
+ ${items.length?`<details class="more"><summary>Fechas y cantidades</summary><div class="panel scroll"><table><tbody>
+ ${items.map(i=>{const d=daysTo(i.exp);return `<tr><td>${esc(i.n)}</td><td><input data-q="${esc(i.id)}" value="${esc(i.q)}" placeholder="1 kg" aria-label="Cantidad de ${esc(i.n)}" size="5"></td><td><input type="date" data-e="${esc(i.id)}" value="${esc(i.exp)}" aria-label="Caducidad de ${esc(i.n)}"></td><td><button class="btn s" data-rm="${esc(i.id)}">Lo usé</button></td></tr>`}).join('')}
+ </tbody></table></div><p class="note">Las fechas se calculan solas; corrígelas con la del empaque. Pollo, carne y pescado crudos duran 1–2 días: si no los usarás, congélalos.</p></details>`:''}`};
+// ---------- Mi menú: un día a la vez
+let MD=null;
+V.menu=()=>{const m=S.menu;
+ if(!m)return `<h2>Mi menú</h2><p class="lead">Todavía no tienes menú. Dime cuánto dinero tienes y te armo la semana.</p><div class="stack"><button class="btn y" type="button" data-hwgo="1">Armar mi menú con mi dinero</button><button class="btn" type="button" id="sug">Mejor sugiéreme uno con lo que tengo</button></div>`;
+ if(MD==null||MD>6)MD=todayIdx(m);const d=m.days[MD]||[];const presu=m.kind==='presu';const extra=presu?menuCost(m.days,m.buy):menuCost(m.days);
+ return `<h2>Mi menú</h2><p class="lead">${presu?`Hecho con tu presupuesto de ${money(m.B)}.`:'Menú sugerido.'} Toca un platillo para ver cómo se hace.</p>
+ <div class="dsel" role="group" aria-label="Día">${m.days.map((_,i)=>{const t=dayName(m.week,i).split(' ');return `<button type="button" data-md="${i}" aria-pressed="${i===MD}">${esc(t[0].slice(0,3))}<small>${esc(t[1])}</small></button>`}).join('')}</div>
+ ${d.map((x,j)=>x?`<div class="meal ${j===3?'sn':''}"><div><div class="w">${mealsTxt[j]}</div><button type="button" class="n" data-rec="${esc(x.n)}">${esc(x.n)}</button></div><button type="button" class="sw" data-sw="${MD}-${j}" aria-label="Cambiar ${mealsTxt[j]}">Cambiar</button></div>`:'').join('')}
+ <div class="stack"><button class="btn y" id="gen">Dame otro menú</button><a class="btn g" href="https://wa.me/?text=${encodeURIComponent(menuText())}" target="_blank" rel="noopener" style="text-align:center">Mandar por WhatsApp</a></div>
+ <details class="more"><summary>Más opciones</summary><div class="stack" style="margin-top:6px">${extra>0?`<button class="btn" id="menuList">Pasar lo que falta a mi lista (~${money(extra)})</button>`:''}<button class="btn" id="copyM">Copiar menú</button><button class="btn" type="button" data-hwgo="1">Armar con otra cantidad</button><button class="btn" type="button" id="sug">Menú sugerido con lo que tengo</button></div><p class="note">Ningún platillo se repite en la semana; la colación aprovecha lo que sobra.</p></details>`};
+// ---------- Ficha de receta
+const showRecipe=n=>{const r=R.find(x=>x.n===n);if(!r)return;const H=have();const miss=r.i.filter(z=>!slotOk(z,H));const w=warnR(r);
+ openSheet(r.n,`<p class="note">${r.t} min${r.g.includes('tupper')?' · sirve para tupper':''}</p>
+ <b>Necesitas</b><ul class="ing">${r.i.map(z=>`<li class="${slotOk(z,H)?'':'no'}">${slotOk(z,H)?'✓ ':''}${esc(z.split('|').map(nm).join(' o '))}</li>`).join('')}</ul>
+ ${r.o.length?`<p class="note">Si tienes: ${esc(r.o.map(nm).join(', '))}.</p>`:''}
+ <b>Cómo se hace</b><ol class="rsteps">${r.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ ${w.map(x=>`<p class="warn">${esc(x[1])}</p>`).join('')}
+ <div class="stack">${miss.length?`<button class="btn g" type="button" id="recMiss">Agregar lo que falta a mi lista</button>`:''}<button class="btn" type="button" id="recFav">${S.fav.includes(r.n)?'★ Quitar de favoritas':'☆ Guardar en favoritas'}</button></div>`);
+ const mb=$('#recMiss');if(mb)mb.onclick=()=>{addToList(miss.map(z=>z.split('|')[0]),r.n);mb.disabled=true;mb.textContent='Agregado a tu lista'};
+ $('#recFav').onclick=()=>{S.fav=S.fav.includes(r.n)?S.fav.filter(x=>x!==r.n):[...S.fav,r.n];save();$('#recFav').textContent=S.fav.includes(r.n)?'★ Quitar de favoritas':'☆ Guardar en favoritas'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hwgo],[data-rec],[data-md],#hwVoz,#hwYes,#hwOtro');if(!b)return;
+ if(b.dataset.rec){showRecipe(b.dataset.rec);return}
+ if(b.dataset.md!=null){MD=+b.dataset.md;render();return}
+ if(b.id==='hwVoz'){openVoz();return}
+ if(b.dataset.hwgo!=null){HW.step=+b.dataset.hwgo;if(b.closest('.sheet'))closeSheet();go('inicio');if(HW.step===1)setTimeout(()=>{const x=$('#hwB');x&&x.focus()},80);return}
+ if(b.id==='hwOtro'){const av=new Set(HW.pl.days.flat().filter(Boolean).map(x=>x.n));b.disabled=true;b.textContent='Buscando otro…';setTimeout(()=>{HW.pl=planWeek(HW.B,240,{avoid:av})||HW.pl;render();window.scrollTo({top:0})},30);return}
+ if(b.id==='hwYes'){const pl=HW.pl;S.menu={week:today(),days:pl.days,kind:'presu',B:pl.B,buy:pl.items.map(i=>i.k),cost:pl.total};MD=0;let n=0,t=0;for(const it of pl.items){if(S.lista.some(l=>l.k===it.k&&!l.done))continue;S.lista.push({id:uid(),k:it.k,n:C[it.k][0],q:(it.n>1?it.n+' × ':'')+C[it.k][3],st:C[it.k][4],pr:P(it.k)*it.n,done:false,why:'menú'});n++;t+=P(it.k)*it.n}
+  HW.step=3;HW.n=n;HW.t=t;save();render();window.scrollTo({top:0});return}});
+document.addEventListener('submit',e=>{if(e.target.id!=='hwF')return;e.preventDefault();const B=+$('#hwB').value||0;if(B<=0){$('#hwB').focus();return}
+ HW.B=B;S.dinero=B;save(false);const bt=e.target.querySelector('button');bt.disabled=true;bt.textContent='Armando tu menú…';
+ setTimeout(()=>{HW.pl=planWeek(B,240);if(!HW.pl){bt.disabled=false;bt.textContent='Ármame un menú';openSheet('No pude armar el menú','<p>Con tus alergias y gustos quedan muy pocas recetas. Revisa “Mi perfil”.</p>');return}HW.step=2;render();window.scrollTo({top:0})},30)});
+
 // ---------- Render y eventos
 const view=$('#view');
-function render(){renderFridge();const H=have();$('#nR').textContent=RA().filter(r=>r.i.every(s=>slotOk(s,H))).length||'';$('#nL').textContent=S.lista.filter(l=>!l.done).length||'';
- document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab));{const ct=document.querySelector(`.tab[data-t="${S.tab}"]`);}document.querySelectorAll('.qb').forEach(b=>b.dataset.go===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.classList.toggle('compact',S.tab!=='refri');view.innerHTML=V[S.tab]();if(S.tab==='recetas')setupAI()}
+function render(){$('#fhome').append($('#fbox'));renderFridge();const H=have();$('#nR').textContent=RA().filter(r=>r.i.every(s=>slotOk(s,H))).length||'';$('#nL').textContent=S.lista.filter(l=>!l.done).length||'';
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab));{const ct=document.querySelector(`.tab[data-t="${S.tab}"]`);}document.querySelectorAll('.qb').forEach(b=>b.dataset.go===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.classList.add('compact');view.innerHTML=V[S.tab]();{const sl=document.getElementById('refriSlot');if(sl)sl.append($('#fbox'))}if(S.tab==='recetas')setupAI()}
 const menu=$('#menu'),mBtn=$('#menuBtn');
 const setMenu=o=>{if(o)menu.style.top=Math.round(mBtn.getBoundingClientRect().bottom+8)+'px';menu.hidden=!o;mBtn.setAttribute('aria-expanded',o)};
 mBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});
@@ -833,8 +911,8 @@ document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mBtn.focus()}});
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;S.tab=t.dataset.t;save(false);setMenu(false);render();window.scrollTo({top:0});try{history.replaceState(null,'','#'+S.tab)}catch(_){}});
 const go=t=>{if(!V[t])return;S.tab=t;save(false);setMenu(false);render();window.scrollTo({top:0});try{history.replaceState(null,'','#'+t)}catch(_){}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.closest('.sheet')){go(b.dataset.go);if(b.dataset.focus)setTimeout(()=>{const x=document.getElementById(b.dataset.focus);x&&x.focus()},60)}});
-const h=location.hash.slice(1);if(V[h])S.tab=h;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.closest('.sheet')){if(b.dataset.go==='inicio')HW.step=0;go(b.dataset.go);if(b.dataset.focus)setTimeout(()=>{const x=document.getElementById(b.dataset.focus);x&&x.focus()},60)}});
+const h=location.hash.slice(1);S.tab=V[h]?h:'inicio';
 
 view.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-f]')){const k=b.dataset.f;S.filt=S.filt.includes(k)?S.filt.filter(x=>x!==k):[...S.filt,k];save(false);render();return}
@@ -1017,7 +1095,7 @@ let obI=0;
 const obHTML=()=>`<div class="ob">${OB[obI]()}<div class="tdots">${OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn" type="button" id="obPrev" ${obI?'':'disabled'}>Atrás</button><button class="btn y" type="button" id="obNext">${obI<OB.length-1?'Siguiente':'Listo'}</button></div></div>`;
 const openOB=()=>{obI=0;openSheet('Tu perfil',obHTML());setMenu(false)};
 const obSave=()=>{const ni=$('#nmIn');if(ni)saveName(ni.value);const pi=$('#obPre');if(pi&&+pi.value>0)S.presu=+pi.value;save()};
-$('#shB').addEventListener('click',e=>{const id=e.target.id;if(id==='obNext'){obSave();if(obI<OB.length-1){obI++;$('#shB').innerHTML=obHTML()}else{S.ob=true;S.tab='lista';save();render();tutI=0;openSheet('¿Cómo se usa?',tutHTML())}}else if(id==='obPrev'&&obI>0){obSave();obI--;$('#shB').innerHTML=obHTML()}
+$('#shB').addEventListener('click',e=>{const id=e.target.id;if(id==='obNext'){obSave();if(obI<OB.length-1){obI++;$('#shB').innerHTML=obHTML()}else{S.ob=true;S.tab='inicio';save();closeSheet();render();window.scrollTo({top:0})}}else if(id==='obPrev'&&obI>0){obSave();obI--;$('#shB').innerHTML=obHTML()}
  const pc=e.target.closest('.ob [data-pc]');if(pc){const[pid,c]=pc.dataset.pc.split('|');const p=S.perfiles.find(x=>x.id===pid);if(p){p.c=p.c.includes(c)?p.c.filter(x=>x!==c):[...p.c,c];pc.setAttribute('aria-pressed',p.c.includes(c));save()}}});
 const openTut=()=>{tutI=S.nombre?0:-1;openSheet('¿Cómo se usa?',tutHTML());setMenu(false)};
 try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}
