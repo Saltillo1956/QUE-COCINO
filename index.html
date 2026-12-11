@@ -171,6 +171,8 @@ td input,td select,.panel input,.panel select,.panel textarea{font-size:16px;pad
 .vb.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .vlive{min-height:22px;color:var(--mut);font-style:italic;margin-top:6px}
+.vst{font-size:14px;color:var(--mut);min-height:20px}.vst.listen{color:#d9534f;font-weight:700}.vst.speak,.vst.think{color:var(--ok);font-weight:700}
+.vtog{display:flex;gap:8px;align-items:center;margin-top:8px}.vmode{margin:0 0 6px}
 .vmic{flex:1 1 auto;min-height:56px;font-size:18px}
 .vmic.on{background:#d9534f;border-color:#d9534f;color:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(217,83,79,.18)}}
@@ -217,7 +219,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <input id="addIn" list="catList" placeholder="Escribe ingredientes: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
     <button class="btn y" type="submit">Agregar al refri</button>
   </form>
-  <div class="tools"><button class="btn s y" type="button" id="bVoz">🎤 Dime qué tienes (voz)</button><button class="btn s ghost" type="button" id="bTicket">Escanear ticket</button><button class="btn s ghost" type="button" id="bPick">Agregar tocando</button><button class="btn s ghost" type="button" id="bFoto">Foto de mi comida</button></div>
+  <div class="tools"><button class="btn s y" type="button" id="bVoz">🎤 Platica conmigo (voz)</button><button class="btn s ghost" type="button" id="bTicket">Escanear ticket</button><button class="btn s ghost" type="button" id="bPick">Agregar tocando</button><button class="btn s ghost" type="button" id="bFoto">Foto de mi comida</button></div>
   <input type="file" accept="image/*" capture="environment" id="fTicket" hidden><input type="file" accept="image/*" capture="environment" id="fFoto" hidden>
   <datalist id="catList"></datalist>
   <div class="mags" id="mags"></div>
@@ -539,64 +541,126 @@ $('#addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#addIn
  if(added.length){S.demo=false;save();render();toast('Agregado: '+added.join(', '))}$('#addIn').value=''});
 $('#catList').innerHTML=Object.keys(C).map(k=>`<option value="${esc(C[k][0])}">`).join('');
 const QUICK=['huevo','tortilla_maiz','jitomate','cebolla','queso_fresco','pollo_pechuga','frijol','arroz','papa','leche','aguacate','atun'];
-// ---------- Asistente por voz para llenar el refri (sin servidor: reconocimiento de voz del navegador + reglas locales)
+// ---------- Asistente por voz para llenar el refri: platica en ciclo (escucha → contesta con voz → vuelve a escuchar)
+// Fuera de Claude: reconocimiento y voz del navegador + reglas locales (gratis, sin servidor). Dentro de Claude: dictado, voz y respuestas de Claude.
 const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
 const IDXM=new Map();for(const [a,k] of IDX)if(!IDXM.has(a))IDXM.set(a,k);
 const FILL=new Set('tengo tenemos hay tambien y e un una unos unas uno de del la el los las lo mi mis con kilo kilos kg medio media gramos gr litro litros paquete paquetes bolsa bolsas lata latas caja cajas pieza piezas pzas poquito poco poca mas algo pues este esta este ya que como si bueno ok okey ah eh mmm ademas otro otra otros otras dos tres cuatro cinco seis siete ocho nueve diez doce docena cuarto par sobre refri refrigerador alacena despensa nevera dentro tambien aparte creo me queda quedan sobra sobro tantito'.split(' '));
 const sing=w=>w.length>4&&/es$/.test(w)&&!/[aeiou]es$/.test(w)?w.slice(0,-2):w.length>3&&/s$/.test(w)?w.slice(0,-1):w;
 const kOf=p=>{if(IDXM.has(p))return IDXM.get(p);for(const v of [p.replace(/es$/,''),p.replace(/s$/,''),p.split(' ').map(sing).join(' '),p.split(' ').map(w=>w.replace(/s$/,'')).join(' ')])if(v!==p&&IDXM.has(v))return IDXM.get(v);return null};
 const parseVoz=txt=>{const out={add:[],del:[],unk:[]};
- for(const cl of norm(txt).replace(/[¿?¡!]/g,' ').split(/[,.;]| pero /)){const neg=/\b(no tengo|no tenemos|ya no|se (me |nos )?acab|no hay|no me queda|se termin)/.test(cl);
+ for(const cl of norm(txt).replace(/[¿?¡!]/g,' ').split(/[,.;]| pero | y (?=ya no|no tengo|no hay|se me|se nos|se acab|se termin)/)){const neg=/\b(no tengo|no tenemos|ya no|se (me |nos )?acab|no hay|no me queda|se termin)/.test(cl);
   const tk=cl.replace(/[^a-zñ0-9 ]/g,' ').split(/\s+/).filter(Boolean);let i=0,u=[];
   const flush=()=>{const w=u.join(' ');if(w.length>=4)out.unk.push(w);u=[]};
   while(i<tk.length){let hit=null,L=0;for(let n=Math.min(5,tk.length-i);n>=1;n--){const k=kOf(tk.slice(i,i+n).join(' '));if(k){hit=k;L=n;break}}
-   if(!hit&&tk[i].length>=5&&!FILL.has(tk[i])&&!['salsa','salsas','comida','cosas','sopas'].includes(tk[i])){const k=findKey(tk[i]);if(k){hit=k;L=1}}
+   if(!hit&&tk[i].length>=5&&!FILL.has(tk[i])&&!['salsa','salsas','comida','cosas','sopas','cocinar','preparar','receta','recetas','hacer','puedo'].includes(tk[i])){const k=findKey(tk[i]);if(k){hit=k;L=1}}
    if(hit){flush();(neg?out.del:out.add).push(hit);i+=L}else{if(FILL.has(tk[i])||/^\d/.test(tk[i])||['no','acabo','acabaron','termino','queda','nos','me','se'].includes(tk[i]))flush();else u.push(tk[i]);i++}}
   flush()}
  out.add=[...new Set(out.add)].filter(k=>!out.del.includes(k));out.del=[...new Set(out.del)];return out};
-let vozRec=null,vozAsked=new Set(),vozN=0;
-const vozStop=()=>{if(dict&&dOn)try{dict.stop().catch(()=>{})}catch(_){}if(vozRec){try{vozRec.abort()}catch(_){}vozRec=null}const b=document.getElementById('vzMic');if(b){b.classList.remove('on');b.textContent='🎤 Hablar'}};
-const vozSay=(who,html)=>{const L=document.getElementById('vzLog');if(!L)return;L.insertAdjacentHTML('beforeend',`<div class="vb ${who}">${html}</div>`);L.scrollTop=L.scrollHeight};
-const vozSug=()=>{const H=have();const cv=coverage(H);const pool=[...QUICK,...Object.keys(GR).filter(g=>cv[g].c<1).flatMap(g=>SUGG[g])].filter(k=>C[k]&&!H.has(k)&&!vozAsked.has(k)&&!banned().has(k));const s=[...new Set(pool)].slice(0,3);s.forEach(k=>vozAsked.add(k));return s};
-const vozAsk=()=>{const s=vozSug();vozSay('ai',s.length?`¿Tienes algo más? Por ejemplo ${s.map(k=>nm(k).toLowerCase()).join(', ').replace(/, ([^,]*)$/,' o $1')}.<div class="vchips">${s.map(k=>`<button type="button" class="btn s" data-vk="${k}">Sí, ${esc(nm(k).toLowerCase())}</button>`).join('')}<button type="button" class="btn s" data-vfin="1">No, es todo</button></div>`:'¿Algo más? Si ya es todo, dime “es todo”.')};
-const vozFin=()=>{vozStop();const H=have(),E=expiring();const ya=RA().filter(r=>!isSn(r)&&r.i.every(s=>slotOk(s,H))).sort((a,b)=>evalR(b,H,E).usesE-evalR(a,H,E).usesE).slice(0,3);const cv=coverage(H);const falt=Object.keys(GR).filter(g=>cv[g].c<1).map(g=>GR[g][0].toLowerCase());
- vozSay('ai',`Listo${S.nombre?', '+esc(S.nombre.split(' ')[0]):''}. Anoté ${vozN} cosa${vozN===1?'':'s'}; en tu refri hay ${S.refri.length} cosa${S.refri.length===1?'':'s'}.${ya.length?` Ya puedes hacer: <b>${ya.map(r=>esc(r.n)).join('</b>, <b>')}</b>.`:' Todavía no completas una receta; en Recetas ves cuál está más cerca.'}${falt.length?` Para un plato balanceado te falta: ${esc(falt.join(', '))}.`:''}<div class="vchips"><button type="button" class="btn g s" data-vgo="recetas">Ver recetas</button><button type="button" class="btn s" data-vgo="refri">Ver mi refri</button></div>`)};
-const vozTake=(txt,typed)=>{const t=norm(txt).trim();if(!t)return;vozSay('me',esc(txt));
- const r=parseVoz(txt);
- if(!r.add.length&&!r.del.length){if(/^(no|nada|ya|listo|es todo|eso es todo|ya es todo|nada mas|ninguno|ninguna|no gracias|asi esta bien|termine|ya termine)\b/.test(t)){vozFin();return}
-  if(/^(si|claro|aja|tambien)\b/.test(t)&&t.split(' ').length<=2){vozSay('ai','¿Qué más tienes?');return}}
- if(typed&&r.unk.length){r.unk.forEach(u=>{addItem(u)});vozN+=r.unk.length}
- r.add.forEach(k=>addItem(C[k][0]));r.del.forEach(k=>{S.refri=S.refri.filter(i=>i.k!==k)});vozN+=r.add.length;
- if(r.add.length||r.del.length||(typed&&r.unk.length)){S.demo=false;save();renderFridge()}
- let m='';if(r.add.length)m+=`Anoté: <b>${r.add.map(k=>esc(nm(k).toLowerCase())).join(', ')}</b>. `;if(typed&&r.unk.length)m+=`También: ${esc(r.unk.join(', '))}. `;if(r.del.length)m+=`Quité: ${r.del.map(k=>esc(nm(k).toLowerCase())).join(', ')}. `;
- if(!typed&&r.unk.length)m+=`No reconocí “${esc(r.unk.join('”, “'))}”; si es algo de comer, escríbelo abajo. `;
- if(!m)m='No te entendí bien. Dime los ingredientes, por ejemplo: “huevo, tortillas y pollo”. ';
- vozSay('ai',m);if(r.add.length||r.del.length)vozAsk()};
-let dict=null,dFin='',dOn=false;
-try{if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{if(!d)return;dict=d;
- d.onPartial(({text})=>{const l=document.getElementById('vzLive');if(l)l.textContent=(dFin+' '+text).trim()});
- d.onFinal(({text})=>{dFin+=' '+text;const l=document.getElementById('vzLive');if(l)l.textContent=dFin.trim()});
- d.onState(({state})=>{const b=document.getElementById('vzMic');if(state==='listening'){dOn=true;if(b){b.classList.add('on');b.textContent='■ Te escucho… (toca para parar)'}}else if(dOn){dOn=false;if(b){b.classList.remove('on');b.textContent='🎤 Hablar'}const l=document.getElementById('vzLive');if(l)l.textContent='';const t=dFin.trim();dFin='';if(t)vozTake(t,false)}})}).catch(()=>{})}catch(_){}
-const vozListen=()=>{if(dict){if(dOn){dict.stop().catch(()=>{});return}dFin='';dict.start().catch(e=>{vozSay('ai',String(e&&(e.code||e.message)||e).includes('not_granted')?'No diste permiso al micrófono. Escribe abajo; yo entiendo igual.':'No pude usar el micrófono aquí. Escribe abajo o usa el micrófono de tu teclado.')});return}
- if(vozRec){vozStop();return}
- if(!SRc){vozSay('ai','Este navegador no tiene dictado. Usa el micrófono de tu teclado (en el celular) y escribe abajo; yo entiendo igual.');return}
- const rc=new SRc();vozRec=rc;rc.lang='es-MX';rc.interimResults=true;rc.continuous=false;rc.maxAlternatives=1;
- const b=document.getElementById('vzMic');b.classList.add('on');b.textContent='■ Te escucho… (toca para parar)';const live=document.getElementById('vzLive');let fin='';
- rc.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+' ';else tmp+=x[0].transcript}live.textContent=(fin+tmp).trim()};
- rc.onerror=e=>{const m={'not-allowed':'No tengo permiso para usar el micrófono. Permítelo en tu navegador, o usa el micrófono de tu teclado y escribe abajo.','service-not-allowed':'Aquí el dictado no está disponible. Abre la app desde su link o instalada, o usa el micrófono de tu teclado.','no-speech':'No escuché nada. Toca “Hablar” y dime lo que tienes.','network':'El dictado necesita internet. Escribe abajo mientras tanto.','audio-capture':'No encontré micrófono en este aparato.'}[e.error];if(m)vozSay('ai',m)};
- rc.onend=()=>{vozRec=null;live.textContent='';const bb=document.getElementById('vzMic');if(bb){bb.classList.remove('on');bb.textContent='🎤 Hablar'}if(fin.trim())vozTake(fin.trim(),false)};
- try{rc.start()}catch(_){vozStop()}};
-const openVoz=()=>{vozAsked=new Set();vozN=0;
- openSheet('Dime qué tienes',`<div class="vlog" id="vzLog" aria-live="polite"></div><div class="vlive" id="vzLive" aria-live="polite"></div>
- <div class="row" style="margin:10px 0 0"><button type="button" class="btn y vmic" id="vzMic">🎤 Hablar</button></div>
- <form class="row" id="vzF" style="margin-top:8px" autocomplete="off"><input id="vzIn" placeholder="O escríbelo aquí: huevo, pollo, tortillas…" aria-label="Escribe lo que tienes" style="flex:1 1 200px"><button class="btn">Enviar</button></form>
- <p class="note">${SRc||dict?'El dictado usa el reconocimiento de voz de tu navegador (funciona mejor en Chrome, Edge o Safari, con internet).':'Tu navegador no tiene dictado; en el celular usa el micrófono del teclado.'} No se guarda ningún audio.</p>`);
- vozSay('ai',`Hola${S.nombre?', '+esc(S.nombre.split(' ')[0]):''}. Dime todo lo que tienes en tu refri y alacena, como si me platicaras: “tengo huevo, un kilo de pollo, tortillas, jitomate y cebolla”. Si algo se te acabó, dime “ya no tengo leche”.`);
- $('#vzMic').onclick=vozListen;$('#vzF').onsubmit=e=>{e.preventDefault();const v=$('#vzIn').value;$('#vzIn').value='';vozTake(v,true)}};
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const low=k=>nm(k).toLowerCase().replace(/ \(.*\)/,'');
+// --- estado de la plática
+const VZ={on:false,phase:'idle',buf:'',live:'',timer:null,rec:null,asked:new Set(),n:0,hist:[],gen:0};
+let dict=null,tts=null;
+try{if(window.claude&&window.claude.use){
+ window.claude.use('dictation').then(d=>{if(!d)return;dict=d;
+  d.onPartial(({text})=>{VZ.live=text;vzHeard()});
+  d.onFinal(({text})=>{VZ.buf+=' '+text;VZ.live='';vzHeard()});
+  d.onState(({state})=>{if(state==='listening'){vzPhase('listen')}else if(VZ.phase==='listen'&&VZ.rec==='dict'){VZ.rec=null;vzEnded()}})}).catch(()=>{});
+ window.claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{})}}catch(_){}
+const ai=()=>!!(typeof sample!=='undefined'&&sample);
+const $v=id=>document.getElementById(id);
+const vzPhase=p=>{VZ.phase=p;const st=$v('vzSt'),b=$v('vzMic');if(!st)return;
+ st.className='vst '+p;st.textContent={idle:VZ.on?'En pausa. Toca el micrófono para seguir.':'',listen:'Te escucho… habla con calma; envío cuando dejes de hablar unos segundos.',think:'Pensando…',speak:'Hablando…'}[p]||'';
+ if(b){b.classList.toggle('on',p==='listen');b.textContent=!VZ.on?'🎤 Empezar a platicar':p==='listen'?'✓ Ya, envíalo':p==='speak'?'⏭ Saltar y contestar':p==='think'?'…':'🎤 Hablar'}
+ const e=$v('vzEnd');if(e)e.hidden=!VZ.on};
+const vzSay=(who,txt,extra='')=>{const L=$v('vzLog');if(!L)return;L.insertAdjacentHTML('beforeend',`<div class="vb ${who}">${esc(txt)}${extra}</div>`);L.scrollTop=L.scrollHeight};
+const vzHeard=()=>{const l=$v('vzLive');if(l)l.textContent=(VZ.buf+' '+VZ.live).trim();clearTimeout(VZ.timer);if((VZ.buf+VZ.live).trim())VZ.timer=setTimeout(()=>vzSend(),3200)};
+// --- escuchar
+const vzListen=()=>{if(!VZ.on)return;VZ.buf='';VZ.live='';clearTimeout(VZ.timer);const g=++VZ.gen;
+ if(dict){VZ.rec='dict';dict.start().then(()=>{}).catch(e=>{VZ.rec=null;vzPhase('idle');const s=String(e&&(e.code||e.message)||e);if(s.includes('not_granted'))vzSay('ai','No diste permiso al micrófono. Puedes escribirme abajo.')});vzPhase('listen');return}
+ if(!SRc){VZ.on=false;vzPhase('idle');vzSay('ai','Este navegador no tiene dictado. Escríbeme abajo, o usa el micrófono del teclado de tu celular.');return}
+ const rc=new SRc();VZ.rec=rc;rc.lang='es-MX';rc.continuous=true;rc.interimResults=true;
+ rc.onresult=e=>{if(g!==VZ.gen)return;let fin='',tmp='';for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+' ';else tmp+=x[0].transcript}VZ.buf=VZ.base+fin;VZ.live=tmp;vzHeard()};
+ rc.onerror=e=>{const m={'not-allowed':'No tengo permiso para usar el micrófono. Permítelo en tu navegador o escríbeme abajo.','service-not-allowed':'Aquí el dictado no está disponible. Abre la app desde su link o instalada, o escríbeme abajo.','network':'El dictado necesita internet. Escríbeme abajo mientras tanto.','audio-capture':'No encontré micrófono en este aparato.'}[e.error];if(m){VZ.on=false;vzSay('ai',m);vzPhase('idle')}};
+ rc.onend=()=>{if(g!==VZ.gen||VZ.rec!==rc)return;VZ.rec=null;vzEnded()};
+ VZ.base='';try{rc.start();vzPhase('listen')}catch(_){vzPhase('idle')}};
+// el navegador corta solo a veces: si no se ha enviado, sigue escuchando sin perder lo dicho
+const vzEnded=()=>{if(!VZ.on||VZ.phase!=='listen')return;if(dict){if(VZ.buf.trim())vzSend();else vzPhase('idle');return}
+ const keep=VZ.buf;const g=VZ.gen;setTimeout(()=>{if(VZ.on&&VZ.phase==='listen'&&g===VZ.gen){const b=keep;vzListenKeep(b)}},150)};
+const vzListenKeep=b=>{vzListen();VZ.base=b?b+' ':'';VZ.buf=VZ.base;vzHeard()};
+const vzStopRec=()=>{VZ.gen++;clearTimeout(VZ.timer);const r=VZ.rec;VZ.rec=null;if(r==='dict'){try{dict.stop().catch(()=>{})}catch(_){}}else if(r){try{r.abort()}catch(_){}}};
+// --- hablar
+let esVoice=null;const pickVoice=()=>{if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));if(!vs.length)return null;
+ const sc=v=>(/MX/i.test(v.lang)?3:/US|419/i.test(v.lang)?1.5:0)+(/natural|online|neural|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/paulina|dalia|jorge|sabina|monica|mónica|camila/i.test(v.name)?1:0);
+ return vs.sort((a,b)=>sc(b)-sc(a))[0]};
+if(window.speechSynthesis){esVoice=pickVoice();speechSynthesis.onvoiceschanged=()=>{esVoice=pickVoice()}}
+const vzSpeak=txt=>new Promise(res=>{if(S.vozRes===false||!VZ.on)return res();vzPhase('speak');
+ if(tts){tts.speak(txt,{rate:1.05}).then(res,()=>res());return}
+ if(!window.speechSynthesis)return res();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-MX';if(esVoice)u.voice=esVoice;u.rate=1.03;u.onend=u.onerror=()=>res();VZ.utt=u;speechSynthesis.speak(u);setTimeout(res,Math.min(30000,1500+txt.length*90))}catch(_){res()}});
+const vzShut=()=>{try{tts&&tts.stop()}catch(_){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}};
+// --- responder
+const vzDoable=()=>{const H=have();return RA().filter(r=>!isSn(r)&&r.i.every(s=>slotOk(s,H)))};
+const vzSugs=(plus=[])=>{const H=new Set([...have(),...plus]);const cv=coverage(H);const pool=[...QUICK,...Object.keys(GR).filter(g=>cv[g].c<1).flatMap(g=>SUGG[g])].filter(k=>C[k]&&!H.has(k)&&!VZ.asked.has(k)&&!banned().has(k));const s=[...new Set(pool)].slice(0,3);s.forEach(k=>VZ.asked.add(k));return s};
+const vzApply=(add,del,other)=>{add.forEach(k=>{if(C[k])addItem(C[k][0])});(other||[]).forEach(o=>addItem(o));del.forEach(k=>{S.refri=S.refri.filter(i=>i.k!==k)});VZ.n+=add.length+(other||[]).length;if(add.length||del.length||(other||[]).length){S.demo=false;save();renderFridge()}};
+const vzChips=s=>s.length?`<div class="vchips">${s.map(k=>`<button type="button" class="btn s" data-vk="${k}">Sí, ${esc(low(k))}</button>`).join('')}<button type="button" class="btn s" data-vfin="1">No, es todo</button></div>`:'';
+const vzSummary=()=>{const H=have();const ya=vzDoable().slice(0,3).map(r=>r.n);const cv=coverage(H);const falt=Object.keys(GR).filter(g=>cv[g].c<1).map(g=>GR[g][0].toLowerCase());
+ return `${pickR(['Listo','Perfecto','Muy bien'])}${S.nombre?', '+S.nombre.split(' ')[0]:''}. En tu refri hay ${S.refri.length} cosa${S.refri.length===1?'':'s'}. ${ya.length?'Con eso ya puedes hacer '+lst(ya)+'.':'Todavía no completas una receta; en Recetas te enseño cuál está más cerca.'}${falt.length?' Para comer balanceado te falta '+lst(falt)+'.':''}`};
+const ruleReply=t=>{const n=norm(t);const r=parseVoz(t);
+ if(!r.add.length&&!r.del.length){
+  if(/^(no|nada|ya|listo|es todo|eso es todo|ya es todo|nada mas|ninguno|ninguna|no gracias|asi esta bien|termine|ya termine|seria todo|eso seria todo)\b/.test(n))return{fin:true};
+  if(/(que|qu[eé]) (puedo|podria|hago|hacer|cocino|preparo)|que me recomiendas|que como/.test(n)){const ya=vzDoable().slice(0,3).map(r=>r.n);return{say:ya.length?`Con lo que tienes te salen ${lst(ya)}. ¿Quieres seguir diciéndome qué más tienes?`:'Con lo que tengo anotado todavía no sale una receta completa. Dime qué más tienes y busco.'}}
+  if(/(que|cuanto|cuantas cosas) tengo/.test(n)){const it=S.refri.slice(0,12).map(i=>i.n.toLowerCase());return{say:it.length?`Tienes ${lst(it)}${S.refri.length>12?' y más':''}. ¿Algo más?`:'Todavía no tienes nada anotado. Dime qué hay en tu refri.'}}
+  if(/^(si|claro|aja|tambien|simon|sip)\b/.test(n)&&n.split(' ').length<=2)return{say:pickR(['¿Qué más tienes?','Va, dime qué más.','Sale, ¿qué más hay?'])};
+  if(/^(hola|buenas|que tal|buenos dias|buenas tardes|buenas noches)/.test(n))return{say:pickR(['¡Hola! Cuéntame qué tienes en tu refri.','¡Qué tal! ¿Qué hay en tu refri hoy?'])};
+  if(/gracias/.test(n))return{fin:true};
+  return{say:r.unk.length?`No reconocí ${lst(r.unk.map(u=>'“'+u+'”'))}. Si es algo de comer, escríbemelo abajo. ¿Qué más tienes?`:'Perdón, no te entendí. Dime los ingredientes, por ejemplo: huevo, tortillas y pollo.'}}
+ const a=r.add.map(low);let s='';
+ if(r.add.length)s+=pickR([`Perfecto, anoté ${lst(a)}.`,`Listo, ya tengo ${lst(a)}.`,`Va, agregué ${lst(a)}.`,`Muy bien: ${lst(a)}, anotado.`])+' ';
+ if(r.del.length)s+=`Quité ${lst(r.del.map(low))}. `;
+ if(r.unk.length)s+=`No reconocí ${lst(r.unk.map(u=>'“'+u+'”'))}; si es algo de comer, escríbemelo. `;
+ r.del.forEach(k=>VZ.asked.add(k));const sg=vzSugs(r.add);s+=sg.length?pickR([`¿Qué más tienes? ¿Tal vez ${lst(sg.map(low)).replace(/ y ([^y]*)$/,' o $1')}?`,`¿Algo más? Por ejemplo ${lst(sg.map(low)).replace(/ y ([^y]*)$/,' o $1')}.`,`¿Y tienes ${lst(sg.map(low)).replace(/ y ([^y]*)$/,' o $1')}?`]):'¿Algo más? Si ya es todo, dime “es todo”.';
+ return{add:r.add,del:r.del,say:s,sug:sg}};
+const claudeReply=async t=>{const keys=Object.keys(C).map(k=>k+'='+C[k][0]).join('; ');const H=[...have()].map(k=>C[k][0]).join(', ')||'nada';const ya=vzDoable().slice(0,8).map(r=>r.n).join(', ')||'ninguna todavía';
+ const hist=VZ.hist.slice(-8).map(h=>(h[0]==='me'?'Usuario: ':'Asistente: ')+h[1]).join('\n');
+ const v=await sample.json(`Eres el asistente de voz de la app de cocina "¿Qué cocino?" para una familia en el norte de México. Estás platicando por voz con ${S.nombre||'el usuario'} para anotar lo que tiene en su refri y alacena. Habla en español mexicano, cálido, natural y breve (máximo 2 frases cortas, se va a leer en voz alta; sin emojis ni listas). Después de anotar, pregunta de forma natural si tiene algo más (puedes sugerir 1 a 3 básicos que le falten). Si dice que ya es todo, despídete y dile qué puede cocinar. Puedes contestar preguntas breves de cocina. Si dice que algo se le acabó, quítalo.
+Claves válidas (clave=nombre): ${keys}
+Ya tiene: ${H}
+Recetas que ya puede hacer: ${ya}
+Plática hasta ahora:
+${hist}
+Usuario: ${t}
+Devuelve SOLO JSON: {"respuesta":"lo que dirás","agregar":["claves"],"quitar":["claves"],"otros":["ingredientes que dijo y no están en las claves"],"terminar":false}`);
+ const ok=k=>Object.prototype.hasOwnProperty.call(C,k);return{add:(v.agregar||[]).filter(ok),del:(v.quitar||[]).filter(ok),other:(v.otros||[]).filter(x=>typeof x==='string'&&x.trim().length>2).slice(0,6),say:String(v.respuesta||'').slice(0,400),fin:!!v.terminar,claude:true}};
+const vzSend=async(typed)=>{const t=(typed!=null?typed:(VZ.buf+' '+VZ.live)).trim();vzStopRec();const l=$v('vzLive');if(l)l.textContent='';VZ.buf='';VZ.live='';
+ if(!t){if(VZ.on)vzListen();return}
+ vzSay('me',t);VZ.hist.push(['me',t]);vzPhase('think');let r;
+ try{r=ai()?await claudeReply(t):ruleReply(t)}catch(_){r=ruleReply(t)}
+ if(typed!=null&&!r.claude){const p=parseVoz(t);r.other=p.unk}
+ vzApply(r.add||[],r.del||[],r.other);
+ if(r.fin&&!r.claude){const s=vzSummary();VZ.hist.push(['ai',s]);vzSay('ai',s,`<div class="vchips"><button type="button" class="btn g s" data-vgo="recetas">Ver recetas</button><button type="button" class="btn s" data-vgo="refri">Ver mi refri</button></div>`);await vzSpeak(s);vzEnd();return}
+ const say=r.say||'¿Algo más?';VZ.hist.push(['ai',say]);
+ vzSay('ai',say,r.fin?`<div class="vchips"><button type="button" class="btn g s" data-vgo="recetas">Ver recetas</button><button type="button" class="btn s" data-vgo="refri">Ver mi refri</button></div>`:vzChips(r.sug||[]));
+ await vzSpeak(say);if(r.fin){vzEnd();return}
+ if(VZ.on)vzListen();else vzPhase('idle')};
+const vzEnd=()=>{VZ.on=false;vzStopRec();vzShut();vzPhase('idle')};
+const vzMain=()=>{if(!VZ.on){VZ.on=true;const hi=`Hola${S.nombre?', '+S.nombre.split(' ')[0]:''}. Cuéntame qué tienes en tu refri y en la alacena, con calma; cuando dejes de hablar unos segundos te contesto.`;if(!VZ.hist.length){vzSay('ai',hi);VZ.hist.push(['ai',hi]);vzSpeak(hi).then(()=>{if(VZ.on)vzListen()})}else vzListen();return}
+ if(VZ.phase==='listen'){vzSend();return}if(VZ.phase==='speak'){vzShut();return}if(VZ.phase==='idle')vzListen()};
+const openVoz=()=>{Object.assign(VZ,{on:false,phase:'idle',buf:'',live:'',asked:new Set(),n:0,hist:[]});
+ openSheet('Platica conmigo',`<p class="note vmode">${ai()?'Platicando con <b>Claude</b> (dentro de Claude).':'Asistente de la app: gratis y sin cuentas; entiende ingredientes y preguntas sencillas.'}</p><div class="vlog" id="vzLog" aria-live="polite"></div><div class="vlive" id="vzLive" aria-live="polite"></div><div class="vst" id="vzSt" aria-live="polite"></div>
+ <div class="row" style="margin:8px 0 0"><button type="button" class="btn y vmic" id="vzMic">🎤 Empezar a platicar</button><button type="button" class="btn" id="vzEnd" hidden>Terminar</button></div>
+ <form class="row" id="vzF" style="margin-top:8px" autocomplete="off"><input id="vzIn" placeholder="O escríbeme aquí: huevo, pollo, tortillas…" aria-label="Escribe lo que tienes" style="flex:1 1 200px"><button class="btn">Enviar</button></form>
+ <label class="note vtog"><input type="checkbox" id="vzRes" ${S.vozRes===false?'':'checked'}> Que me conteste con voz</label>
+ <p class="note">${SRc||dict?'Usa el micrófono y la voz de tu navegador (mejor en Chrome, Edge o Safari, con internet). Envío lo que dices cuando haces una pausa de unos 3 segundos, o al tocar “Ya, envíalo”.':'Tu navegador no tiene dictado; en el celular usa el micrófono del teclado.'} No se guarda ningún audio.</p>`);
+ vzSay('ai','Toca “Empezar a platicar” y te voy contestando; cuando termine de hablar vuelvo a escucharte solito.');
+ $v('vzMic').onclick=vzMain;$v('vzEnd').onclick=vzEnd;$v('vzRes').onchange=e=>{S.vozRes=e.target.checked;save(false);if(!S.vozRes)vzShut()};
+ $v('vzF').onsubmit=e=>{e.preventDefault();const v=$v('vzIn').value;$v('vzIn').value='';if(VZ.phase==='speak')vzShut();vzSend(v)}};
 $('#shB').addEventListener('click',e=>{const b=e.target.closest('[data-vk],[data-vfin],[data-vgo]');if(!b)return;
- if(b.dataset.vk){const k=b.dataset.vk;addItem(C[k][0]);vozN++;S.demo=false;save();renderFridge();b.disabled=true;vozSay('ai',`Anoté ${esc(nm(k).toLowerCase())}.`);if(!b.parentNode.querySelector('[data-vk]:not(:disabled)'))vozAsk()}
- else if(b.dataset.vfin)vozFin();else{closeSheet();go(b.dataset.vgo)}});
-$('#shX').addEventListener('click',()=>{vozStop();if(S.tab==='refri'||S.tab==='recetas')render()});
+ if(b.dataset.vk){vzStopRec();vzShut();b.disabled=true;vzSend('sí tengo '+low(b.dataset.vk))}
+ else if(b.dataset.vfin){vzStopRec();vzShut();vzSend('es todo')}else{vzEnd();closeSheet();go(b.dataset.vgo)}});
+$('#shX').addEventListener('click',()=>{vzEnd();if(S.tab==='refri'||S.tab==='recetas')render()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&VZ.on)vzEnd()});
 $('#bVoz').addEventListener('click',openVoz);
 $('#clearDemo').addEventListener('click',()=>{S.refri=[];S.demo=false;save();render();toast('Listo: tu refri está vacío. Agrega lo que tengas.')});
 
@@ -934,7 +998,7 @@ $('#fFoto').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
 // ---------- Guía de uso y Acerca de
 const ILL=(c)=>`<svg viewBox="0 0 200 120" width="220" height="132" aria-hidden="true">${c}</svg>`;
 const TUT=[
- ['Llena tu refri','En Mi refri díselo por voz (“Dime qué tienes”), escríbelo, toca “Agregar tocando” o escanea el ticket del súper. Las fechas de caducidad se calculan solas: lo que está por echarse se marca en terracota.',ILL('<rect x="62" y="8" width="76" height="104" rx="10" fill="#fff"/><rect x="62" y="48" width="76" height="3" fill="#2f5d50"/><rect x="128" y="20" width="4" height="18" rx="2" fill="#2f5d50"/><rect x="128" y="60" width="4" height="26" rx="2" fill="#2f5d50"/><circle cx="84" cy="70" r="9" fill="#d9534f"/><circle cx="104" cy="74" r="7" fill="#e0a100"/><rect x="76" y="86" width="40" height="12" rx="6" fill="#2f8f46"/>')],
+ ['Llena tu refri','En Mi refri platícale por voz (“Platica conmigo”), escríbelo, toca “Agregar tocando” o escanea el ticket del súper. Las fechas de caducidad se calculan solas: lo que está por echarse se marca en terracota.',ILL('<rect x="62" y="8" width="76" height="104" rx="10" fill="#fff"/><rect x="62" y="48" width="76" height="3" fill="#2f5d50"/><rect x="128" y="20" width="4" height="18" rx="2" fill="#2f5d50"/><rect x="128" y="60" width="4" height="26" rx="2" fill="#2f5d50"/><circle cx="84" cy="70" r="9" fill="#d9534f"/><circle cx="104" cy="74" r="7" fill="#e0a100"/><rect x="76" y="86" width="40" height="12" rx="6" fill="#2f8f46"/>')],
  ['Mira qué cocinar','En Recetas salen primero las que puedes hacer ya. En verde lo que tienes y en rojo lo que falta; con un botón mandas lo que falta a tu lista de compras.',ILL('<rect x="40" y="14" width="120" height="92" rx="12" fill="#fff"/><rect x="54" y="30" width="70" height="10" rx="5" fill="#1d1714"/><rect x="54" y="52" width="40" height="12" rx="6" fill="#2f8f46"/><rect x="100" y="52" width="40" height="12" rx="6" fill="#2f8f46"/><rect x="54" y="72" width="46" height="12" rx="6" fill="#d9534f"/><rect x="54" y="92" width="92" height="4" rx="2" fill="#2f5d50"/>')],
  ['Tu dinero y tu menú','En Lista de compras escribe cuánto dinero tienes para la comida y toca “¿Qué compro?”. Al agregarlo a tu lista se arma tu menú: 21 platillos distintos y una colación diaria. Si no te gusta, “Generar otro menú” te da otra combinación con lo mismo, y lo mandas por WhatsApp.',ILL('<circle cx="100" cy="60" r="46" fill="#fff"/><path d="M100 60L100 14A46 46 0 0 1 100 106Z" fill="#2f8f46"/><path d="M100 60L100 106A46 46 0 0 1 56 74Z" fill="#e0a100"/><path d="M100 60L56 74A46 46 0 0 1 64 32Z" fill="#8a4b2a"/><path d="M100 60L64 32A46 46 0 0 1 100 14Z" fill="#d9534f"/><circle cx="100" cy="60" r="13" fill="#fff"/>')],
  ['Compra y ahorra','Tu lista sale separada por tienda con costo aproximado. Al volver, escanea el ticket: se actualizan tu refri, tus precios reales y tu gasto de la semana. En Perfiles puedes marcar diabetes, presión alta, embarazo o colesterol.',ILL('<rect x="66" y="10" width="68" height="100" fill="#fff"/><path d="M66 110l8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6V110" fill="#fff"/><rect x="76" y="24" width="48" height="5" rx="2" fill="#1d1714"/><rect x="76" y="40" width="34" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="52" width="40" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="64" width="30" height="4" rx="2" fill="#6c5f58"/><rect x="76" y="84" width="48" height="6" rx="3" fill="#e9835a"/>')]];
