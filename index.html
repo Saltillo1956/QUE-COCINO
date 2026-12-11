@@ -90,7 +90,7 @@ body.compact .fridge h1{font-size:24px}body.compact .fridge .sub{display:none}
 .fpanel{background:var(--red);color:#fff;border-radius:18px;padding:14px 14px 16px;margin:0 0 14px}
 .fpanel .add{margin-top:0}.fpanel .tools{margin-top:10px}.fpanel .mags{margin-top:12px;min-height:0}
 .home{max-width:640px;margin:0 auto}.home h2{font-size:28px}
-#bVoz{flex-basis:100%;min-height:50px;font-size:16px}
+#bVoz,#bTicket{flex:1 1 45%;min-height:50px;font-size:16px}
 .big3{display:flex;flex-direction:column;gap:12px;margin:16px 0}
 .bigc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px 16px;cursor:pointer;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.04)}
 .bigc:hover{border-color:var(--red)}.bigc:focus-visible{outline:3px solid var(--corn);outline-offset:2px}
@@ -254,7 +254,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <input id="addIn" list="catList" placeholder="Escribe: huevo, jitomate, queso…" aria-label="Agregar ingrediente al refri">
     <button class="btn y" type="submit">Agregar al refri</button>
   </form>
-  <div class="tools"><button class="btn s y" type="button" id="bVoz">🎤 Platica conmigo (voz)</button><button class="btn s ghost" type="button" id="bTicket">Escanear ticket</button><button class="btn s ghost" type="button" id="bPick">Agregar tocando</button><button class="btn s ghost" type="button" id="bFoto">Foto de mi comida</button></div>
+  <div class="tools"><button class="btn s y" type="button" id="bVoz">🎤 Platica conmigo (voz)</button><button class="btn s y" type="button" id="bTicket">📷 Escanear ticket</button><button class="btn s ghost" type="button" id="bPick">Agregar tocando</button><button class="btn s ghost" type="button" id="bFoto">Foto de mi comida</button></div>
   <input type="file" accept="image/*" capture="environment" id="fTicket" hidden><input type="file" accept="image/*" capture="environment" id="fFoto" hidden>
   <datalist id="catList"></datalist>
   <div class="mags" id="mags"></div>
@@ -800,7 +800,7 @@ V.lista=()=>{const by={};for(const l of S.lista)(by[l.st]=by[l.st]||[]).push(l);
  <span class="pr">$<input type="number" inputmode="decimal" min="0" data-pr="${esc(l.id)}" value="${esc(l.pr)}" aria-label="Precio de ${esc(l.n)}" class="prin"></span><button class="btn s" data-x="${esc(l.id)}" aria-label="Quitar">×</button></div>`).join('')}</div>`).join('')||'<p class="note">Agrega faltantes desde Recetas o Menú semanal, o escribe aquí abajo.</p>'}
  <form id="lForm" class="row" style="margin-top:12px"><input id="lIn" list="catList" placeholder="Agregar producto" aria-label="Agregar producto a la lista" style="flex:1 1 200px"><button class="btn">Agregar</button></form>
  <div class="total"><span>Total estimado</span><span>${money(tot)}</span></div></div></div>
- <div><div class="panel"><b>Cuando regreses del súper</b><p class="note">Marca lo que compraste y pásalo al refri. Anota cuánto pagaste en total para llevar tu gasto.</p>
+ <div><div class="panel"><b>Cuando regreses del súper</b><p class="note">Lo más fácil: escanea tu ticket y todo pasa solo a tu refri, a tus precios y a tu gasto. O palomea lo que compraste y anota cuánto pagaste.</p><button class="btn y" type="button" data-scan="1" style="width:100%;margin:4px 0 10px">📷 Escanear mi ticket</button>
  <label class="note" for="paid">Pagué en total (MXN)</label><div class="row"><input id="paid" type="number" inputmode="decimal" min="0" value="${Math.round(got.reduce((a,l)=>a+(+l.pr||0),0))||''}" style="width:8em"><button class="btn g" id="toFridge" ${got.length?'':'disabled'}>Guardar ${got.length} en el refri</button></div></div>
  <div class="panel"><div class="row" style="justify-content:space-between"><b>Compartir la lista</b><span class="row" style="margin:0"><a class="btn s g" id="waL" href="https://wa.me/?text=${encodeURIComponent(listText())}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn s" id="copyL">Copiar texto</button></span></div><p class="note">Se copia agrupada por tienda para pegarla en WhatsApp o notas.</p></div></div></div>`};
 
@@ -857,6 +857,7 @@ V.inicio=()=>{const nom=S.nombre?S.nombre.split(' ')[0]:'';
  <div class="big3">
   <button type="button" class="bigc main" data-hwgo="1"><span class="ic" aria-hidden="true">💵</span><span><b>Tengo dinero: ármame un menú</b><span class="d">Me dices cuánto tienes, te propongo la semana y qué comprar.</span></span></button>
   <button type="button" class="bigc" id="hwVoz"><span class="ic" aria-hidden="true">🎤</span><span><b>Te digo qué tengo en mi refri</b><span class="d">Platícalo por voz o escríbelo, y te digo qué puedes cocinar.</span></span></button>
+  <button type="button" class="bigc" data-scan="1"><span class="ic" aria-hidden="true">📷</span><span><b>Escanear mi ticket del súper</b><span class="d">Tómale foto al ticket: lo que compraste pasa a tu refri y a tu gasto.</span></span></button>
   <button type="button" class="bigc" data-go="${m?'menu':'recetas'}"><span class="ic" aria-hidden="true">🍳</span><span><b>¿Qué cocino hoy?</b><span class="d">${m?'Abre tu menú de la semana.':'Recetas con lo que ya tienes.'}</span></span></button>
  </div>${hoy}${pend?`<button type="button" class="bigc" data-go="lista" style="padding:12px 16px"><span class="ic" aria-hidden="true" style="width:40px;height:40px;font-size:20px">🛒</span><span><b style="font-size:16px">Tu lista: ${pend} pendiente${pend>1?'s':''}</b></span></button>`:''}</div>`};
 // ---------- Mi refri: una sola columna
@@ -1061,6 +1062,7 @@ function showTicket(res){const opts=k=>Object.keys(C).map(x=>`<option value="${x
  $('#tkOk').onclick=()=>{let n=0;const st=$('#tkSt').value;res.rows.forEach((r,i)=>{if(!document.querySelector(`[data-tki="${i}"]`).checked)return;const k=document.querySelector(`[data-tkk="${i}"]`).value;const pr=+document.querySelector(`[data-tkp="${i}"]`).value||0;addItem(C[k][0]);if(pr>0)S.precios[k]={p:pr,d:today(),st};n++});
   const tot=+$('#tkTot').value||0;if(tot>0)S.gastos.push({id:uid(),d:today(),amt:tot,st});S.demo=false;save();render();closeSheet();toast(`${n} al refri${tot?' y '+money(tot)+' al gasto':''}`)}}
 $('#bTicket').addEventListener('click',()=>$('#fTicket').click());
+document.addEventListener('click',e=>{if(e.target.closest('[data-scan]'))$('#fTicket').click()});
 $('#fTicket').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)readTicket(f)});
 // Foto de comida: solo con Claude (reconocer comida gratis y sin internet no es confiable)
 $('#bFoto').addEventListener('click',()=>{if(sampleImg)$('#fFoto').click();else openSheet('Foto de tu comida',`<p>Reconocer ingredientes en una foto necesita una inteligencia artificial en internet. Las opciones gratuitas que corren en tu propio equipo confunden mucho la comida (por ejemplo, no distinguen jitomate de tomate verde), así que no las puse para no darte datos falsos.</p><p class="note">Dentro de Claude esta función sí sirve. Aquí, lo más rápido es tocar lo que tienes:</p><button class="btn y" id="goPick" type="button">Agregar tocando</button>`)});
